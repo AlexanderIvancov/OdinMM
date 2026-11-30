@@ -31,7 +31,8 @@ namespace Odin.Workshop
             ED = new ExportData(this.gv_List, "ProductionResults.xls", this.Name);
             ED1 = new ExportData(this.gv_Materials, "ProductionResultsMaterials.xls", this.Name);
             ED2 = new ExportData(this.gv_Machines, "ProductionResultsSMT.xls", this.Name);
-            ED3 = new ExportData(this.gv_Repairs, "ProductionResultsRepairs.xls", this.Name);
+            ED3 = new ExportData(this.gv_Repairs, "ProductionResultsReworks.xls", this.Name);
+            ED4 = new ExportData(this.gv_ReworkCards, "ProductionResultsReworkCards.xls", this.Name);
         }
 
         #region Variables
@@ -41,6 +42,7 @@ namespace Odin.Workshop
         ExportData ED1;
         ExportData ED2;
         ExportData ED3;
+        ExportData ED4;
 
         public string sConnStr = Properties.Settings.Default.OdinDBConnectionString;
         class_Global glob_Class = new class_Global();
@@ -69,11 +71,20 @@ namespace Odin.Workshop
         public int rColumnIndex = 0;
         public string rColumnName = "";
         public string rCellValue = "";
+        public int rwRowIndex = 0;
+        public int rwColumnIndex = 0;
+        public string rwColumnName = "";
+        public string rwCellValue = "";
 
         public int Id
         { get; set; }
 
         int _PrevId = 0;
+
+        public int RwCardState
+        {
+            get { return rb_Active.Checked == true ? -1 : (rb_Closed.Checked == true ? 0 : 99); }
+        }
 
         #endregion
 
@@ -117,6 +128,31 @@ namespace Odin.Workshop
             //}
         }
 
+        public void SetCellsColorReworkCards()
+        {
+            //foreach (DataGridViewRow row in this.gv_List.Rows)
+            //{
+            //    if (Convert.ToInt32(row.Cells["cn_islast"].Value) == -1)
+            //        row.DefaultCellStyle.BackColor = Color.Gold;
+
+            //    if (Convert.ToInt32(row.Cells["cn_isapproved"].Value) == -1)
+            //        row.DefaultCellStyle.BackColor = Color.FromArgb(192, 255, 192);
+            //}
+        }
+
+        public void SetCellsColorReworkCardsDets()
+        {
+            //foreach (DataGridViewRow row in this.gv_List.Rows)
+            //{
+            //    if (Convert.ToInt32(row.Cells["cn_islast"].Value) == -1)
+            //        row.DefaultCellStyle.BackColor = Color.Gold;
+
+            //    if (Convert.ToInt32(row.Cells["cn_isapproved"].Value) == -1)
+            //        row.DefaultCellStyle.BackColor = Color.FromArgb(192, 255, 192);
+            //}
+        }
+
+
         public void SetCellsColorMaterial()
         {
             //foreach (DataGridViewRow row in this.gv_List.Rows)
@@ -140,19 +176,7 @@ namespace Odin.Workshop
             //        row.DefaultCellStyle.BackColor = Color.FromArgb(192, 255, 192);
             //}
         }
-        public void SetCellsColorCards()
-        {
-            //foreach (DataGridViewRow row in this.gv_List.Rows)
-            //{
-            //    if (Convert.ToInt32(row.Cells["cn_islast"].Value) == -1)
-            //        row.DefaultCellStyle.BackColor = Color.Gold;
-
-            //    if (Convert.ToInt32(row.Cells["cn_isapproved"].Value) == -1)
-            //        row.DefaultCellStyle.BackColor = Color.FromArgb(192, 255, 192);
-            //}
-        }
-
-
+        
         public void LoadColumns(DataGridView grid)
         {
             DAL.UserLogin = System.Environment.UserName;
@@ -202,8 +226,13 @@ namespace Odin.Workshop
                 lbl_Serial.Visible = false;
                 chk_ConcOperations.Visible = true;
                 chk_Sum.Visible = true;
+                gp_State.Visible = false;
+                cmb_Launches1.Visible = true;
+                lbl_Launch.Visible = true;
+                cmb_ReworkCard.Visible = false;
+                lbl_ReworkCard.Visible = false;
             }
-            if (dn_Pages.SelectedPage == pg_Repairs)
+            else if (dn_Pages.SelectedPage == pg_Repairs)
             {
                 cmb_Lines.Visible = false;
                 lbl_Line.Visible = false;
@@ -213,8 +242,14 @@ namespace Odin.Workshop
                 lbl_Serial.Visible = true;
                 chk_ConcOperations.Visible = false;
                 chk_Sum.Visible = false;
+                gp_State.Visible = false;
+                cmb_Launches1.Visible = true;
+                lbl_Launch.Visible = true;
+                cmb_ReworkCard.Visible = false;
+                lbl_ReworkCard.Visible = false;
             }
-            if (dn_Pages.SelectedPage == pg_Machines)
+
+            else if (dn_Pages.SelectedPage == pg_Machines)
             {
                 cmb_Lines.Visible = true;
                 lbl_Line.Visible = true;
@@ -224,24 +259,27 @@ namespace Odin.Workshop
                 lbl_Serial.Visible = false;
                 chk_ConcOperations.Visible = true;
                 chk_Sum.Visible = true;
+                gp_State.Visible = false;
+                cmb_Launches1.Visible = true;
+                lbl_Launch.Visible = true;
+                cmb_ReworkCard.Visible = false;
+                lbl_ReworkCard.Visible = false;
             }
-            else
+            else//Rework cards
             {
                 cmb_Lines.Visible = false;
                 lbl_Line.Visible = false;
-                cmb_Launches1.Visible = false;
-                kryptonLabel6.Visible = false;
-                cmb_SalesOrdersWithLines1.Visible = false;
-                kryptonLabel1.Visible = false;
-                cmb_Types1.Visible = false;
-                kryptonLabel4.Visible = false;
                 cmb_Worker.Visible = true;
                 lbl_Worker.Visible = true;
                 txt_Serial.Visible = true;
                 lbl_Serial.Visible = true;
                 chk_ConcOperations.Visible = false;
                 chk_Sum.Visible = false;
-
+                gp_State.Visible = true;
+                cmb_Launches1.Visible = false;
+                lbl_Launch.Visible = false;
+                cmb_ReworkCard.Visible = true;
+                lbl_ReworkCard.Visible = true;
             }
 
         }
@@ -768,7 +806,7 @@ namespace Odin.Workshop
         {
             frm_GridViewAdm frm = new frm_GridViewAdm();
 
-            frm.HeaderText = "Select view for batches list";
+            frm.HeaderText = "Select view for rework list";
             frm.grid = this.gv_Repairs;
             frm.formname = this.Name;
             DAL.UserLogin = System.Environment.UserName;
@@ -792,31 +830,175 @@ namespace Odin.Workshop
 
         #endregion  
 
+        #region Context menu rework cards
+        private void mnu_rwLines_Opening(object sender, CancelEventArgs e)
+        {
+            try
+            {
+                Point mpoint = gv_ReworkCards.PointToClient(DataGridView.MousePosition);
+                DataGridView.HitTestInfo info = gv_ReworkCards.HitTest(mpoint.X, mpoint.Y);
+
+                rwRowIndex = info.RowIndex;
+                rwColumnIndex = info.ColumnIndex;
+                //MessageBox.Show(RowIndex.ToString() + "MO," + ColumnIndex.ToString());
+
+                gv_ReworkCards.ClearSelection();
+                gv_ReworkCards.Rows[rwRowIndex].Cells[rwColumnIndex].Selected = true;
+                gv_ReworkCards.CurrentCell = gv_ReworkCards.Rows[rwRowIndex].Cells[rwColumnIndex];
+
+                rwCellValue = gv_ReworkCards.Rows[rwRowIndex].Cells[rwColumnIndex].Value.ToString();
+                rwColumnName = gv_ReworkCards.Columns[rwColumnIndex].DataPropertyName.ToString();
+                //gv_List.SelectionChanged += new EventHandler(gv_List_SelectionChanged(this));
+
+            }
+            catch
+            {
+                rwRowIndex = 0;
+                rwColumnIndex = 0;
+                return;
+            }
+        }
+
+        private void mni_rwFilterFor_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                //if (String.IsNullOrEmpty(bs_List.Filter) == true)
+                bs_ReworkCards.Filter = "Convert(" + rwColumnName + " , 'System.String') like '%" + mni_rwFilterFor.Text + "%'";
+                //else
+                //    bs_List.Filter = bs_List.Filter + " AND Convert(" + ColumnName + " , 'System.String') like '%" + mni_FilterFor.Text + "%'";
+                //bs_List.Filter = ("Convert(" + ColumnName + " , 'System.String') like '%" + mni_FilterFor.Text + "%'");//ColumnName + " like '%" + mni_FilterFor.Text + "%'";
+            }
+            catch
+            { }
+            SetCellsColorReworkCards();
+        }
+
+        private void mni_rwSearch_Click(object sender, EventArgs e)
+        {
+            frm_Find frm = new frm_Find();
+            frm.grid = gv_ReworkCards;
+            frm.ColumnNumber = gv_ReworkCards.CurrentCell.ColumnIndex;
+            frm.ColumnText = gv_ReworkCards.Columns[frm.ColumnNumber].HeaderText;
+            frm.ShowDialog();
+        }
+
+        private void mni_rwFilterBy_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (String.IsNullOrEmpty(bs_ReworkCards.Filter) == true)
+                {
+                    if (String.IsNullOrEmpty(rwCellValue) == true)
+                        bs_ReworkCards.Filter = "(" + rwColumnName + " is null OR Convert(" + rwColumnName + ", 'System.String') = '')";
+                    else
+                        bs_ReworkCards.Filter = "Convert(" + rwColumnName + " , 'System.String') = '" + glob_Class.NES(rwCellValue) + "'";
+                }
+                else
+                {
+                    if (String.IsNullOrEmpty(rwCellValue) == true)
+                        bs_ReworkCards.Filter = bs_ReworkCards.Filter + "AND (" + rwColumnName + " is null OR Convert(" + rwColumnName + ", 'System.String') = '')";
+                    else
+                        bs_ReworkCards.Filter = bs_ReworkCards.Filter + " AND Convert(" + rwColumnName + " , 'System.String') = '" + glob_Class.NES(rwCellValue) + "'";
+                }
+                //MessageBox.Show(bs_List.Filter);
+
+            }
+            catch { }
+            SetCellsColorReworkCards();
+        }
+
+        private void mni_rwFilterExcludingSel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (String.IsNullOrEmpty(bs_ReworkCards.Filter) == true)
+                    bs_ReworkCards.Filter = "Convert(" + rwColumnName + " , 'System.String') <> '" + rwCellValue + "'";
+                else
+                    bs_ReworkCards.Filter = bs_ReworkCards.Filter + " AND " + rwColumnName + " <> '" + rwCellValue + "'";
+            }
+            catch { }
+            SetCellsColorReworkCards();
+        }
+
+        private void mni_rwRemoveFilter_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                bs_ReworkCards.RemoveFilter();
+            }
+            catch { }
+            SetCellsColorReworkCards();
+        }
+
+        private void mni_rwCopy_Click(object sender, EventArgs e)
+        {
+            Clipboard.SetText(rwCellValue.ToString());
+        }
+
+        private void mni_rwAdmin_Click(object sender, EventArgs e)
+        {
+            frm_GridViewAdm frm = new frm_GridViewAdm();
+
+            frm.HeaderText = "Select view for rework card list";
+            frm.grid = this.gv_ReworkCards;
+            frm.formname = this.Name;
+            DAL.UserLogin = System.Environment.UserName;
+            frm.UserId = DAL.UserId;
+
+            frm.FillData(frm.grid);
+
+            DialogResult result = frm.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                mMenu.CommitUserColumn(frm.UserId, frm.formname, frm.grid.Name, frm.gvList);
+                LoadColumns(gv_ReworkCards);
+            }
+        }
+
+
+        private void btn_ExcelReworkCards_Click(object sender, EventArgs e)
+        {
+            ED3.DgvIntoExcel();
+        }
+
+        #endregion 
+
         public void bw_List(object sender, DoWorkEventArgs e)
         {
 
-            var data = Processing_BLL.getProductionResults(txt_Serial.Text, cmb_Launches1.LaunchId, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId, 
-                                            cmb_Types1.TypeId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
-                                            txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim(), chk_Sum.Checked == true ? -1 : 0, chk_ConcOperations.Checked == true ? -1 : 0);
-
-            
-
-            gv_List.ThreadSafeCall(delegate
+            if (txt_Serial.Text != ""
+                || cmb_Launches1.LaunchId != 0
+                || cmb_Batches1.BatchId != 0
+                || cmb_SalesOrdersWithLines1.SalesOrderLineId != 0
+                || cmb_Articles1.ArticleId != 0
+                || cmb_Types1.TypeId != 0
+                || cmb_Worker.SelectedValue != 0
+                || txt_DateFrom.Value != null 
+                || txt_DateTill.Value != null)
             {
-                gv_List.AutoGenerateColumns = false;
-                bs_List.DataSource = data;
-                gv_List.DataSource = bs_List;
-
-                SetCellsColor();
-            });
+                var data = Processing_BLL.getProductionResults(txt_Serial.Text, cmb_Launches1.LaunchId, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
+                                                cmb_Types1.TypeId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
+                                                txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim(), chk_Sum.Checked == true ? -1 : 0, chk_ConcOperations.Checked == true ? -1 : 0);
 
 
-            bn_List.ThreadSafeCall(delegate
-            {
-                bn_List.BindingSource = bs_List;
-            });
-           
-            
+
+                gv_List.ThreadSafeCall(delegate
+                {
+                    gv_List.AutoGenerateColumns = false;
+                    bs_List.DataSource = data;
+                    gv_List.DataSource = bs_List;
+
+                    SetCellsColor();
+                });
+
+
+                bn_List.ThreadSafeCall(delegate
+                {
+                    bn_List.BindingSource = bs_List;
+                });
+
+            }
 
         }
 
@@ -848,12 +1030,70 @@ namespace Odin.Workshop
 
         }
 
-        public void bw_MaterialList(object sender, DoWorkEventArgs e)
+        public void bw_ListReworkCards(object sender, DoWorkEventArgs e)
         {
-            var datam = Processing_BLL.getProductionMaterials(cmb_Launches1.LaunchId, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
-                                            cmb_Types1.TypeId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
+
+            var data = Processing_BLL.getProductionReworkCards(cmb_ReworkCard.sCurrentValue, txt_Serial.Text, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
+                                            cmb_Types1.TypeId, RwCardState, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
                                             txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
 
+
+
+            gv_ReworkCards.ThreadSafeCall(delegate
+            {
+                gv_ReworkCards.AutoGenerateColumns = false;
+                bs_ReworkCards.DataSource = data;
+                gv_ReworkCards.DataSource = bs_ReworkCards;
+
+                SetCellsColorReworkCards();
+            });
+
+
+            bn_ReworkCards.ThreadSafeCall(delegate
+            {
+                bn_ReworkCards.BindingSource = bs_ReworkCards;
+            });
+
+
+
+        }
+
+        public void ShowReworkCardDets(int headid)
+        {
+            var data = Processing_BLL.getProductionReworkCardDets(headid, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
+                                            cmb_Types1.TypeId, RwCardState, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
+                                            txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
+
+
+
+            gv_ReworkCardDets.ThreadSafeCall(delegate
+            {
+                gv_ReworkCardDets.AutoGenerateColumns = false;
+                bs_ReworkCardDets.DataSource = data;
+                gv_ReworkCardDets.DataSource = bs_ReworkCardDets;
+
+                SetCellsColorReworkCardsDets();
+            });
+
+
+            bn_ReworkCardDets.ThreadSafeCall(delegate
+            {
+                bn_ReworkCardDets.BindingSource = bs_ReworkCardDets;
+            });
+        }
+
+
+        public void bw_MaterialList(object sender, DoWorkEventArgs e)
+        {
+            DataTable datam;
+            if (dn_Pages.SelectedPage == pg_ReworkCards)
+                datam = Processing_BLL.getProductionMaterialsRC(cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
+                                            cmb_Types1.TypeId, RwCardState, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
+                                            txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
+            else
+                datam = Processing_BLL.getProductionMaterials(cmb_Launches1.LaunchId, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
+                                            cmb_Types1.TypeId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
+                                            txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
             gv_Materials.ThreadSafeCall(delegate
             {
                 gv_Materials.AutoGenerateColumns = false;
@@ -892,25 +1132,6 @@ namespace Odin.Workshop
 
         }
 
-        public void bw_CardList(object sender, DoWorkEventArgs e)
-        {
-            var datar = Processing_BLL.getProductionRepairCards(txt_Serial.Text, cmb_Batches1.BatchId, cmb_Articles1.ArticleId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(), txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
-
-            gv_cards.ThreadSafeCall(delegate
-            {
-                gv_cards.AutoGenerateColumns = false;
-                bs_cards.DataSource = datar;
-                gv_cards.DataSource = bs_cards;
-
-            });
-
-            //Materials
-            bn_cards.ThreadSafeCall(delegate
-            {
-                bn_cards.BindingSource = bs_cards;
-            });
-
-        }
         private void btn_Clear_Click(object sender, EventArgs e)
         {
             ClearFilter();
@@ -922,7 +1143,6 @@ namespace Odin.Workshop
             LoadColumns(gv_Materials);
             LoadColumns(gv_Machines);
             LoadColumns(gv_Repairs);
-            LoadColumns(gv_cards);
             txt_DateFrom.Value = null;// Convert.ToDateTime("01/01/2000");
             txt_DateTill.Value = null;
         }
@@ -950,7 +1170,7 @@ namespace Odin.Workshop
 
                 gv_List.ThreadSafeCall(delegate { SetCellsColor(); });
             }
-            if (dn_Pages.SelectedPage == pg_Repairs)
+            else if (dn_Pages.SelectedPage == pg_Repairs)
             {
                 DataGridViewColumn oldColumn = gv_Repairs.SortedColumn;
                 var dir = Helper.SaveDirection(gv_Repairs);
@@ -962,7 +1182,7 @@ namespace Odin.Workshop
                 gv_Repairs.ThreadSafeCall(delegate { SetCellsColorRepairs(); });
 
             }
-            if (dn_Pages.SelectedPage == pg_Machines)
+            else if (dn_Pages.SelectedPage == pg_Machines)
             {
                 DataGridViewColumn oldColumn = gv_Machines.SortedColumn;
                 var dir = Helper.SaveDirection(gv_Machines);
@@ -973,17 +1193,18 @@ namespace Odin.Workshop
 
                 gv_Machines.ThreadSafeCall(delegate { SetCellsColorMachine(); });
             }
-            else
+            else 
             {
-                DataGridViewColumn oldColumn = gv_cards.SortedColumn;
-                var dir = Helper.SaveDirection(gv_cards);
+                DataGridViewColumn oldColumn = gv_ReworkCards.SortedColumn;
+                var dir = Helper.SaveDirection(gv_ReworkCards);
 
-                bwStart(bw_CardList);
+                bwStart(bw_ListReworkCards);
 
-                Helper.RestoreDirection(gv_cards, oldColumn, dir);
+                Helper.RestoreDirection(gv_ReworkCards, oldColumn, dir);
 
-                gv_cards.ThreadSafeCall(delegate { SetCellsColorCards(); });
+                gv_ReworkCards.ThreadSafeCall(delegate { SetCellsColorReworkCards(); });
             }
+
 
 
             DataGridViewColumn oldColumnm = gv_Materials.SortedColumn;
@@ -1325,5 +1546,22 @@ namespace Odin.Workshop
             SetCellsColorRepairs();
         }
 
+        private void gv_ReworkCards_SelectionChanged(object sender, EventArgs e)
+        {
+
+            int _id = 0;
+
+            try { _id = Convert.ToInt32(gv_ReworkCards.CurrentRow.Cells["cn_rwid"].Value); }
+            catch { }
+
+            DataGridViewColumn oldColumn = gv_ReworkCardDets.SortedColumn;
+            var dir = Helper.SaveDirection(gv_ReworkCardDets);
+
+            ShowReworkCardDets(_id);
+
+            Helper.RestoreDirection(gv_ReworkCardDets, oldColumn, dir);
+
+            gv_ReworkCardDets.ThreadSafeCall(delegate { SetCellsColorReworkCardsDets(); });
+        }
     }
 }

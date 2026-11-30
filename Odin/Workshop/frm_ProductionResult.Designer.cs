@@ -62,6 +62,12 @@
             this.lbl_Serial = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.txt_Serial = new ComponentFactory.Krypton.Toolkit.KryptonTextBox();
             this.kryptonSplitContainer2 = new ComponentFactory.Krypton.Toolkit.KryptonSplitContainer();
+            this.lbl_ReworkCard = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
+            this.cmb_ReworkCard = new Odin.CMB_Components.Common.cmb_Common();
+            this.gp_State = new ComponentFactory.Krypton.Toolkit.KryptonGroupBox();
+            this.rb_All = new ComponentFactory.Krypton.Toolkit.KryptonRadioButton();
+            this.rb_Closed = new ComponentFactory.Krypton.Toolkit.KryptonRadioButton();
+            this.rb_Active = new ComponentFactory.Krypton.Toolkit.KryptonRadioButton();
             this.lbl_Line = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.cmb_Lines = new Odin.CMB_Components.Common.cmb_Common();
             this.chk_ConcOperations = new ComponentFactory.Krypton.Toolkit.KryptonCheckBox();
@@ -74,7 +80,7 @@
             this.lbl_From = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.lbl_Worker = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.cmb_Worker = new Odin.CMB_Components.Common.cmb_Common();
-            this.kryptonLabel6 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
+            this.lbl_Launch = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.cmb_Launches1 = new Odin.CMB_Components.Launches.cmb_Launches();
             this.cmb_Batches1 = new Odin.CMB_Components.Batches.cmb_Batches();
             this.kryptonLabel1 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
@@ -147,6 +153,10 @@
             this.cn_macmounterby = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_macovencheckat = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_macovencheckby = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_feederloadat = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_feederloadby = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_feederunloadat = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_feederunloadby = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.mnu_macLines = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mni_macFilterFor = new System.Windows.Forms.ToolStripTextBox();
             this.mni_macSearch = new System.Windows.Forms.ToolStripMenuItem();
@@ -191,10 +201,8 @@
             this.cn_r306 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_r307 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_r311 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_r312 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_314 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_r316 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_399 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_r312 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_rprodplace = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_rwhen = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_rheadid = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -224,34 +232,35 @@
             this.kryptonHeaderGroup4 = new ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup();
             this.kryptonPanel2 = new ComponentFactory.Krypton.Toolkit.KryptonPanel();
             this.txt_Legend = new ComponentFactory.Krypton.Toolkit.KryptonRichTextBox();
-            this.pg_Cards = new ComponentFactory.Krypton.Navigator.KryptonPage();
-            this.kryptonHeaderGroup6 = new ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup();
-            this.gv_cards = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
-            this.cn_rc_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_serial = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_headid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_headname = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_defect = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_prodtime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_when = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_repair_description = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_repair_description_by = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_repair_description_at = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_visual_control_by = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_visual_control_at = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_repairby = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_repairat = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_validby = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_validat = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_validstate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_comments = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_workerid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_conclusion = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_closedby = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_closedat = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_state = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_rc_who = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.bn_cards = new System.Windows.Forms.BindingNavigator(this.components);
+            this.pg_ReworkCards = new ComponentFactory.Krypton.Navigator.KryptonPage();
+            this.kryptonSplitContainer3 = new ComponentFactory.Krypton.Toolkit.KryptonSplitContainer();
+            this.gv_ReworkCards = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
+            this.cn_rwid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwname = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwserial = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwanalog = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwbatch = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwartid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwarticle = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwsecname = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwconforder = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn16 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn29 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwState = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwclosedby = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_closedat = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwconclusion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rwcomments = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.mnu_rwLines = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.mni_rwFilterFor = new System.Windows.Forms.ToolStripTextBox();
+            this.mni_rwSearch = new System.Windows.Forms.ToolStripMenuItem();
+            this.mni_rwFilterBy = new System.Windows.Forms.ToolStripMenuItem();
+            this.mni_rwFilterExcludingSel = new System.Windows.Forms.ToolStripMenuItem();
+            this.mni_rwRemoveFilter = new System.Windows.Forms.ToolStripMenuItem();
+            this.mni_rwCopy = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator17 = new System.Windows.Forms.ToolStripSeparator();
+            this.mni_rwAdmin = new System.Windows.Forms.ToolStripMenuItem();
+            this.bn_ReworkCards = new System.Windows.Forms.BindingNavigator(this.components);
             this.toolStripLabel7 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripButton13 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton14 = new System.Windows.Forms.ToolStripButton();
@@ -261,9 +270,44 @@
             this.toolStripButton15 = new System.Windows.Forms.ToolStripButton();
             this.toolStripButton16 = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator16 = new System.Windows.Forms.ToolStripSeparator();
-            this.toolStripButton17 = new System.Windows.Forms.ToolStripButton();
+            this.btn_rwExcel = new System.Windows.Forms.ToolStripButton();
+            this.kryptonHeader2 = new ComponentFactory.Krypton.Toolkit.KryptonHeader();
+            this.gv_ReworkCardDets = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
+            this.dataGridViewTextBoxColumn1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rddefect = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rdrepair_description = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rdrepairby = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rdrepairat = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rdvalidstate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn20 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn21 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rdcomments = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_rdwho = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dataGridViewTextBoxColumn18 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_visualcontrolby = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_visualcontrolat = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.mnu_rdLines = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.toolStripTextBox8 = new System.Windows.Forms.ToolStripTextBox();
+            this.toolStripMenuItem1 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem5 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripSeparator24 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripMenuItem6 = new System.Windows.Forms.ToolStripMenuItem();
+            this.bn_ReworkCardDets = new System.Windows.Forms.BindingNavigator(this.components);
             this.toolStripLabel8 = new System.Windows.Forms.ToolStripLabel();
+            this.toolStripButton17 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButton18 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator18 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripTextBox6 = new System.Windows.Forms.ToolStripTextBox();
+            this.toolStripSeparator19 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripButton19 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripButton20 = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator20 = new System.Windows.Forms.ToolStripSeparator();
+            this.toolStripButton21 = new System.Windows.Forms.ToolStripButton();
+            this.kryptonHeader3 = new ComponentFactory.Krypton.Toolkit.KryptonHeader();
             this.kryptonHeaderGroup2 = new ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup();
             this.gv_Materials = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
             this.cn_mid = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -305,7 +349,8 @@
             this.miniToolStrip = new System.Windows.Forms.BindingNavigator(this.components);
             this.bs_Machines = new Odin.Global_Classes.SyncBindingSource();
             this.bs_Repairs = new Odin.Global_Classes.SyncBindingSource();
-            this.bs_cards = new Odin.Global_Classes.SyncBindingSource();
+            this.bs_ReworkCards = new Odin.Global_Classes.SyncBindingSource();
+            this.bs_ReworkCardDets = new Odin.Global_Classes.SyncBindingSource();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             this.mnu_Lines.SuspendLayout();
@@ -317,6 +362,10 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer2.Panel2)).BeginInit();
             this.kryptonSplitContainer2.Panel2.SuspendLayout();
             this.kryptonSplitContainer2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gp_State)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.gp_State.Panel)).BeginInit();
+            this.gp_State.Panel.SuspendLayout();
+            this.gp_State.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dn_Pages)).BeginInit();
             this.dn_Pages.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pg_Workers)).BeginInit();
@@ -354,15 +403,22 @@
             this.kryptonHeaderGroup4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
             this.kryptonPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pg_Cards)).BeginInit();
-            this.pg_Cards.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup6)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup6.Panel)).BeginInit();
-            this.kryptonHeaderGroup6.Panel.SuspendLayout();
-            this.kryptonHeaderGroup6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.gv_cards)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bn_cards)).BeginInit();
-            this.bn_cards.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pg_ReworkCards)).BeginInit();
+            this.pg_ReworkCards.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer3)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer3.Panel1)).BeginInit();
+            this.kryptonSplitContainer3.Panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer3.Panel2)).BeginInit();
+            this.kryptonSplitContainer3.Panel2.SuspendLayout();
+            this.kryptonSplitContainer3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gv_ReworkCards)).BeginInit();
+            this.mnu_rwLines.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bn_ReworkCards)).BeginInit();
+            this.bn_ReworkCards.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gv_ReworkCardDets)).BeginInit();
+            this.mnu_rdLines.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bn_ReworkCardDets)).BeginInit();
+            this.bn_ReworkCardDets.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup2)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup2.Panel)).BeginInit();
             this.kryptonHeaderGroup2.Panel.SuspendLayout();
@@ -381,7 +437,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.miniToolStrip)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bs_Machines)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bs_Repairs)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bs_cards)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bs_ReworkCards)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bs_ReworkCardDets)).BeginInit();
             this.SuspendLayout();
             // 
             // kryptonPanel1
@@ -666,18 +723,18 @@
             // 
             this.lbl_Serial.Location = new System.Drawing.Point(9, 50);
             this.lbl_Serial.Name = "lbl_Serial";
-            this.lbl_Serial.Size = new System.Drawing.Size(124, 20);
+            this.lbl_Serial.Size = new System.Drawing.Size(132, 20);
             this.lbl_Serial.TabIndex = 287;
-            this.lbl_Serial.Values.Text = "Serial NR of product:";
+            this.lbl_Serial.Values.Text = "SN/analog of product:";
             this.lbl_Serial.Visible = false;
             // 
             // txt_Serial
             // 
             this.txt_Serial.ButtonSpecs.AddRange(new ComponentFactory.Krypton.Toolkit.ButtonSpecAny[] {
             this.buttonSpecAny4});
-            this.txt_Serial.Location = new System.Drawing.Point(134, 50);
+            this.txt_Serial.Location = new System.Drawing.Point(144, 50);
             this.txt_Serial.Name = "txt_Serial";
-            this.txt_Serial.Size = new System.Drawing.Size(159, 23);
+            this.txt_Serial.Size = new System.Drawing.Size(149, 23);
             this.txt_Serial.StateDisabled.Back.Color1 = System.Drawing.Color.White;
             this.txt_Serial.TabIndex = 286;
             this.txt_Serial.Visible = false;
@@ -692,6 +749,9 @@
             // 
             // kryptonSplitContainer2.Panel1
             // 
+            this.kryptonSplitContainer2.Panel1.Controls.Add(this.lbl_ReworkCard);
+            this.kryptonSplitContainer2.Panel1.Controls.Add(this.cmb_ReworkCard);
+            this.kryptonSplitContainer2.Panel1.Controls.Add(this.gp_State);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.lbl_Line);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.cmb_Lines);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.chk_ConcOperations);
@@ -702,7 +762,7 @@
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.lbl_From);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.lbl_Worker);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.cmb_Worker);
-            this.kryptonSplitContainer2.Panel1.Controls.Add(this.kryptonLabel6);
+            this.kryptonSplitContainer2.Panel1.Controls.Add(this.lbl_Launch);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.cmb_Launches1);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.lbl_Serial);
             this.kryptonSplitContainer2.Panel1.Controls.Add(this.txt_Serial);
@@ -725,6 +785,75 @@
             this.kryptonSplitContainer2.Size = new System.Drawing.Size(1253, 705);
             this.kryptonSplitContainer2.SplitterDistance = 303;
             this.kryptonSplitContainer2.TabIndex = 0;
+            // 
+            // lbl_ReworkCard
+            // 
+            this.lbl_ReworkCard.Location = new System.Drawing.Point(9, 82);
+            this.lbl_ReworkCard.Name = "lbl_ReworkCard";
+            this.lbl_ReworkCard.Size = new System.Drawing.Size(81, 20);
+            this.lbl_ReworkCard.TabIndex = 304;
+            this.lbl_ReworkCard.Values.Text = "Rework card:";
+            this.lbl_ReworkCard.Visible = false;
+            // 
+            // cmb_ReworkCard
+            // 
+            this.cmb_ReworkCard.IsEmptyColor = false;
+            this.cmb_ReworkCard.Location = new System.Drawing.Point(94, 82);
+            this.cmb_ReworkCard.Name = "cmb_ReworkCard";
+            this.cmb_ReworkCard.OrderBy = "name";
+            this.cmb_ReworkCard.sCurrentValue = "";
+            this.cmb_ReworkCard.SelectedValue = 0;
+            this.cmb_ReworkCard.sID_Filled = "id";
+            this.cmb_ReworkCard.Size = new System.Drawing.Size(150, 20);
+            this.cmb_ReworkCard.sTable = "PROD_RepairCard";
+            this.cmb_ReworkCard.sText_Filled = "name";
+            this.cmb_ReworkCard.sTitle = "Rework card";
+            this.cmb_ReworkCard.TabIndex = 303;
+            this.cmb_ReworkCard.Visible = false;
+            // 
+            // gp_State
+            // 
+            this.gp_State.GroupBackStyle = ComponentFactory.Krypton.Toolkit.PaletteBackStyle.ControlRibbon;
+            this.gp_State.GroupBorderStyle = ComponentFactory.Krypton.Toolkit.PaletteBorderStyle.ControlRibbon;
+            this.gp_State.Location = new System.Drawing.Point(9, 272);
+            this.gp_State.Name = "gp_State";
+            // 
+            // gp_State.Panel
+            // 
+            this.gp_State.Panel.Controls.Add(this.rb_All);
+            this.gp_State.Panel.Controls.Add(this.rb_Closed);
+            this.gp_State.Panel.Controls.Add(this.rb_Active);
+            this.gp_State.Size = new System.Drawing.Size(192, 54);
+            this.gp_State.StateCommon.Back.Color1 = System.Drawing.Color.Transparent;
+            this.gp_State.TabIndex = 302;
+            this.gp_State.Values.Heading = "State";
+            this.gp_State.Values.ImageTransparentColor = System.Drawing.Color.Transparent;
+            this.gp_State.Visible = false;
+            // 
+            // rb_All
+            // 
+            this.rb_All.Location = new System.Drawing.Point(133, 3);
+            this.rb_All.Name = "rb_All";
+            this.rb_All.Size = new System.Drawing.Size(36, 20);
+            this.rb_All.TabIndex = 3;
+            this.rb_All.Values.Text = "All";
+            // 
+            // rb_Closed
+            // 
+            this.rb_Closed.Location = new System.Drawing.Point(68, 3);
+            this.rb_Closed.Name = "rb_Closed";
+            this.rb_Closed.Size = new System.Drawing.Size(59, 20);
+            this.rb_Closed.TabIndex = 1;
+            this.rb_Closed.Values.Text = "Closed";
+            // 
+            // rb_Active
+            // 
+            this.rb_Active.Checked = true;
+            this.rb_Active.Location = new System.Drawing.Point(6, 3);
+            this.rb_Active.Name = "rb_Active";
+            this.rb_Active.Size = new System.Drawing.Size(56, 20);
+            this.rb_Active.TabIndex = 0;
+            this.rb_Active.Values.Text = "Active";
             // 
             // lbl_Line
             // 
@@ -844,13 +973,13 @@
             this.cmb_Worker.sTitle = "Workers";
             this.cmb_Worker.TabIndex = 292;
             // 
-            // kryptonLabel6
+            // lbl_Launch
             // 
-            this.kryptonLabel6.Location = new System.Drawing.Point(9, 82);
-            this.kryptonLabel6.Name = "kryptonLabel6";
-            this.kryptonLabel6.Size = new System.Drawing.Size(52, 20);
-            this.kryptonLabel6.TabIndex = 291;
-            this.kryptonLabel6.Values.Text = "Launch:";
+            this.lbl_Launch.Location = new System.Drawing.Point(9, 82);
+            this.lbl_Launch.Name = "lbl_Launch";
+            this.lbl_Launch.Size = new System.Drawing.Size(52, 20);
+            this.lbl_Launch.TabIndex = 291;
+            this.lbl_Launch.Values.Text = "Launch:";
             // 
             // cmb_Launches1
             // 
@@ -945,7 +1074,7 @@
             this.pg_Workers,
             this.pg_Machines,
             this.pg_Repairs,
-            this.pg_Cards});
+            this.pg_ReworkCards});
             this.dn_Pages.SelectedIndex = 3;
             this.dn_Pages.Size = new System.Drawing.Size(945, 368);
             this.dn_Pages.TabIndex = 11;
@@ -1348,7 +1477,11 @@
             this.cn_macmounterat,
             this.cn_macmounterby,
             this.cn_macovencheckat,
-            this.cn_macovencheckby});
+            this.cn_macovencheckby,
+            this.cn_feederloadat,
+            this.cn_feederloadby,
+            this.cn_feederunloadat,
+            this.cn_feederunloadby});
             this.gv_Machines.ContextMenuStrip = this.mnu_macLines;
             this.gv_Machines.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gv_Machines.Location = new System.Drawing.Point(0, 0);
@@ -1521,6 +1654,30 @@
             this.cn_macovencheckby.DataPropertyName = "ovencheckby";
             this.cn_macovencheckby.HeaderText = "Placement check by";
             this.cn_macovencheckby.Name = "cn_macovencheckby";
+            // 
+            // cn_feederloadat
+            // 
+            this.cn_feederloadat.DataPropertyName = "feederloadat";
+            this.cn_feederloadat.HeaderText = "Feeder load at";
+            this.cn_feederloadat.Name = "cn_feederloadat";
+            // 
+            // cn_feederloadby
+            // 
+            this.cn_feederloadby.DataPropertyName = "feederloadby";
+            this.cn_feederloadby.HeaderText = "Feeder load by";
+            this.cn_feederloadby.Name = "cn_feederloadby";
+            // 
+            // cn_feederunloadat
+            // 
+            this.cn_feederunloadat.DataPropertyName = "feederunloadat";
+            this.cn_feederunloadat.HeaderText = "Feeder unload at";
+            this.cn_feederunloadat.Name = "cn_feederunloadat";
+            // 
+            // cn_feederunloadby
+            // 
+            this.cn_feederunloadby.DataPropertyName = "feederunloadby";
+            this.cn_feederunloadby.HeaderText = "Feeder unload by";
+            this.cn_feederunloadby.Name = "cn_feederunloadby";
             // 
             // mnu_macLines
             // 
@@ -1729,7 +1886,7 @@
             this.pg_Repairs.MinimumSize = new System.Drawing.Size(50, 50);
             this.pg_Repairs.Name = "pg_Repairs";
             this.pg_Repairs.Size = new System.Drawing.Size(943, 341);
-            this.pg_Repairs.Text = "Repairs";
+            this.pg_Repairs.Text = "Reworks";
             this.pg_Repairs.ToolTipTitle = "Page ToolTip";
             this.pg_Repairs.UniqueName = "7C55254C351F4E51E6BBD7DD10599BC4";
             // 
@@ -1745,7 +1902,7 @@
             this.kryptonHeaderGroup5.Panel.Controls.Add(this.bn_Repairs);
             this.kryptonHeaderGroup5.Size = new System.Drawing.Size(749, 341);
             this.kryptonHeaderGroup5.TabIndex = 13;
-            this.kryptonHeaderGroup5.ValuesPrimary.Heading = "Repair result";
+            this.kryptonHeaderGroup5.ValuesPrimary.Heading = "Rework result";
             this.kryptonHeaderGroup5.ValuesPrimary.Image = global::Odin.Global_Resourses.Assembling_32x32;
             this.kryptonHeaderGroup5.ValuesSecondary.Heading = "";
             // 
@@ -1773,10 +1930,8 @@
             this.cn_r306,
             this.cn_r307,
             this.cn_r311,
-            this.cn_r312,
-            this.cn_314,
             this.cn_r316,
-            this.cn_399,
+            this.cn_r312,
             this.cn_rprodplace,
             this.cn_rwhen,
             this.cn_rheadid,
@@ -1925,29 +2080,17 @@
             this.cn_r311.HeaderText = "311";
             this.cn_r311.Name = "cn_r311";
             // 
-            // cn_r312
-            // 
-            this.cn_r312.DataPropertyName = "312";
-            this.cn_r312.HeaderText = "312";
-            this.cn_r312.Name = "cn_r312";
-            // 
-            // cn_314
-            // 
-            this.cn_314.DataPropertyName = "314";
-            this.cn_314.HeaderText = "314";
-            this.cn_314.Name = "cn_314";
-            // 
             // cn_r316
             // 
             this.cn_r316.DataPropertyName = "316";
             this.cn_r316.HeaderText = "316";
             this.cn_r316.Name = "cn_r316";
             // 
-            // cn_399
+            // cn_r312
             // 
-            this.cn_399.DataPropertyName = "399";
-            this.cn_399.HeaderText = "399";
-            this.cn_399.Name = "cn_399";
+            this.cn_r312.DataPropertyName = "312";
+            this.cn_r312.HeaderText = "312";
+            this.cn_r312.Name = "cn_r312";
             // 
             // cn_rprodplace
             // 
@@ -2202,238 +2345,272 @@
             this.txt_Legend.Size = new System.Drawing.Size(192, 301);
             this.txt_Legend.StateCommon.Back.Color1 = System.Drawing.Color.WhiteSmoke;
             this.txt_Legend.TabIndex = 0;
-            this.txt_Legend.Text = resources.GetString("txt_Legend.Text");
+            this.txt_Legend.Text = "301\tĪsslēgums\n302\tNepielodēts\n303\tPolaritāte\n304\tKapakmens\n305\tIztrūkst\n306\tNobīd" +
+    "e\n307\tNe tas k-ts\n311\tNepareizs k-ta augstums\n312          Neviendabīga lode\n316" +
+    "\tSabojāts k-ts";
             // 
-            // pg_Cards
+            // pg_ReworkCards
             // 
-            this.pg_Cards.AutoHiddenSlideSize = new System.Drawing.Size(200, 200);
-            this.pg_Cards.Controls.Add(this.kryptonHeaderGroup6);
-            this.pg_Cards.Flags = 65534;
-            this.pg_Cards.LastVisibleSet = true;
-            this.pg_Cards.MinimumSize = new System.Drawing.Size(50, 50);
-            this.pg_Cards.Name = "pg_Cards";
-            this.pg_Cards.Size = new System.Drawing.Size(943, 341);
-            this.pg_Cards.Text = "Rework Cards";
-            this.pg_Cards.ToolTipTitle = "Page ToolTip";
-            this.pg_Cards.UniqueName = "E6C2B3851B00444D7D9346CFE514EF66";
-            this.pg_Cards.Visible = false;
+            this.pg_ReworkCards.AutoHiddenSlideSize = new System.Drawing.Size(200, 200);
+            this.pg_ReworkCards.Controls.Add(this.kryptonSplitContainer3);
+            this.pg_ReworkCards.Flags = 65534;
+            this.pg_ReworkCards.LastVisibleSet = true;
+            this.pg_ReworkCards.MinimumSize = new System.Drawing.Size(50, 50);
+            this.pg_ReworkCards.Name = "pg_ReworkCards";
+            this.pg_ReworkCards.Size = new System.Drawing.Size(943, 341);
+            this.pg_ReworkCards.Text = "Rework cards";
+            this.pg_ReworkCards.ToolTipTitle = "Page ToolTip";
+            this.pg_ReworkCards.UniqueName = "9ED992A8FD0D4E8A7E8E58CE1B7EB5E8";
             // 
-            // kryptonHeaderGroup6
+            // kryptonSplitContainer3
             // 
-            this.kryptonHeaderGroup6.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.kryptonHeaderGroup6.Location = new System.Drawing.Point(0, 0);
-            this.kryptonHeaderGroup6.Name = "kryptonHeaderGroup6";
+            this.kryptonSplitContainer3.Cursor = System.Windows.Forms.Cursors.Default;
+            this.kryptonSplitContainer3.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.kryptonSplitContainer3.Location = new System.Drawing.Point(0, 0);
+            this.kryptonSplitContainer3.Name = "kryptonSplitContainer3";
             // 
-            // kryptonHeaderGroup6.Panel
+            // kryptonSplitContainer3.Panel1
             // 
-            this.kryptonHeaderGroup6.Panel.Controls.Add(this.gv_cards);
-            this.kryptonHeaderGroup6.Panel.Controls.Add(this.bn_cards);
-            this.kryptonHeaderGroup6.Size = new System.Drawing.Size(943, 341);
-            this.kryptonHeaderGroup6.TabIndex = 14;
-            this.kryptonHeaderGroup6.ValuesPrimary.Heading = "Repair cards result";
-            this.kryptonHeaderGroup6.ValuesPrimary.Image = global::Odin.Global_Resourses.Assembling_32x32;
-            this.kryptonHeaderGroup6.ValuesSecondary.Heading = "";
+            this.kryptonSplitContainer3.Panel1.Controls.Add(this.gv_ReworkCards);
+            this.kryptonSplitContainer3.Panel1.Controls.Add(this.bn_ReworkCards);
+            this.kryptonSplitContainer3.Panel1.Controls.Add(this.kryptonHeader2);
             // 
-            // gv_cards
+            // kryptonSplitContainer3.Panel2
             // 
-            this.gv_cards.AllowUserToAddRows = false;
-            this.gv_cards.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.gv_cards.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.cn_rc_id,
-            this.cn_rc_serial,
-            this.cn_rc_headid,
-            this.cn_rc_headname,
-            this.cn_rc_defect,
-            this.cn_rc_prodtime,
-            this.cn_rc_when,
-            this.cn_rc_repair_description,
-            this.cn_rc_repair_description_by,
-            this.cn_rc_repair_description_at,
-            this.cn_rc_visual_control_by,
-            this.cn_rc_visual_control_at,
-            this.cn_rc_repairby,
-            this.cn_rc_repairat,
-            this.cn_rc_validby,
-            this.cn_rc_validat,
-            this.cn_rc_validstate,
-            this.cn_rc_comments,
-            this.cn_rc_workerid,
-            this.cn_rc_conclusion,
-            this.cn_rc_closedby,
-            this.cn_rc_closedat,
-            this.cn_rc_state,
-            this.cn_rc_who});
-            this.gv_cards.ContextMenuStrip = this.mnu_rLines;
-            this.gv_cards.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.gv_cards.Location = new System.Drawing.Point(0, 0);
-            this.gv_cards.Name = "gv_cards";
-            this.gv_cards.RowHeadersWidth = 25;
-            this.gv_cards.Size = new System.Drawing.Size(941, 276);
-            this.gv_cards.TabIndex = 8;
+            this.kryptonSplitContainer3.Panel2.Controls.Add(this.gv_ReworkCardDets);
+            this.kryptonSplitContainer3.Panel2.Controls.Add(this.bn_ReworkCardDets);
+            this.kryptonSplitContainer3.Panel2.Controls.Add(this.kryptonHeader3);
+            this.kryptonSplitContainer3.SeparatorStyle = ComponentFactory.Krypton.Toolkit.SeparatorStyle.HighProfile;
+            this.kryptonSplitContainer3.Size = new System.Drawing.Size(943, 341);
+            this.kryptonSplitContainer3.SplitterDistance = 481;
+            this.kryptonSplitContainer3.TabIndex = 0;
             // 
-            // cn_rc_id
+            // gv_ReworkCards
             // 
-            this.cn_rc_id.DataPropertyName = "id";
-            this.cn_rc_id.FillWeight = 5F;
-            this.cn_rc_id.HeaderText = "id";
-            this.cn_rc_id.Name = "cn_rc_id";
-            this.cn_rc_id.ReadOnly = true;
-            this.cn_rc_id.Visible = false;
-            this.cn_rc_id.Width = 5;
+            this.gv_ReworkCards.AllowUserToAddRows = false;
+            this.gv_ReworkCards.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.gv_ReworkCards.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.cn_rwid,
+            this.cn_rwname,
+            this.cn_rwserial,
+            this.cn_rwanalog,
+            this.cn_rwbatch,
+            this.cn_rwartid,
+            this.cn_rwarticle,
+            this.cn_rwsecname,
+            this.cn_rwconforder,
+            this.dataGridViewTextBoxColumn16,
+            this.dataGridViewTextBoxColumn29,
+            this.cn_rwState,
+            this.cn_rwclosedby,
+            this.cn_closedat,
+            this.cn_rwconclusion,
+            this.cn_rwcomments});
+            this.gv_ReworkCards.ContextMenuStrip = this.mnu_rwLines;
+            this.gv_ReworkCards.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gv_ReworkCards.Location = new System.Drawing.Point(0, 36);
+            this.gv_ReworkCards.Name = "gv_ReworkCards";
+            this.gv_ReworkCards.RowHeadersWidth = 25;
+            this.gv_ReworkCards.Size = new System.Drawing.Size(481, 280);
+            this.gv_ReworkCards.TabIndex = 9;
+            this.gv_ReworkCards.SelectionChanged += new System.EventHandler(this.gv_ReworkCards_SelectionChanged);
             // 
-            // cn_rc_serial
+            // cn_rwid
             // 
-            this.cn_rc_serial.DataPropertyName = "sn";
-            this.cn_rc_serial.FillWeight = 120F;
-            this.cn_rc_serial.HeaderText = "Serial NO";
-            this.cn_rc_serial.Name = "cn_rc_serial";
-            this.cn_rc_serial.ReadOnly = true;
-            this.cn_rc_serial.Width = 120;
+            this.cn_rwid.DataPropertyName = "id";
+            this.cn_rwid.FillWeight = 5F;
+            this.cn_rwid.HeaderText = "id";
+            this.cn_rwid.Name = "cn_rwid";
+            this.cn_rwid.ReadOnly = true;
+            this.cn_rwid.Visible = false;
+            this.cn_rwid.Width = 5;
             // 
-            // cn_rc_headid
+            // cn_rwname
             // 
-            this.cn_rc_headid.DataPropertyName = "headid";
-            this.cn_rc_headid.HeaderText = "headid";
-            this.cn_rc_headid.Name = "cn_rc_headid";
-            this.cn_rc_headid.Visible = false;
+            this.cn_rwname.DataPropertyName = "name";
+            this.cn_rwname.HeaderText = "Name";
+            this.cn_rwname.Name = "cn_rwname";
             // 
-            // cn_rc_headname
+            // cn_rwserial
             // 
-            this.cn_rc_headname.DataPropertyName = "name";
-            this.cn_rc_headname.HeaderText = "Rework card";
-            this.cn_rc_headname.Name = "cn_rc_headname";
+            this.cn_rwserial.DataPropertyName = "serial";
+            this.cn_rwserial.FillWeight = 120F;
+            this.cn_rwserial.HeaderText = "Serial NO";
+            this.cn_rwserial.Name = "cn_rwserial";
+            this.cn_rwserial.ReadOnly = true;
+            this.cn_rwserial.Width = 120;
             // 
-            // cn_rc_defect
+            // cn_rwanalog
             // 
-            this.cn_rc_defect.DataPropertyName = "defect";
-            this.cn_rc_defect.HeaderText = "Defect";
-            this.cn_rc_defect.Name = "cn_rc_defect";
+            this.cn_rwanalog.DataPropertyName = "analog";
+            this.cn_rwanalog.HeaderText = "Analog";
+            this.cn_rwanalog.Name = "cn_rwanalog";
             // 
-            // cn_rc_prodtime
+            // cn_rwbatch
             // 
-            this.cn_rc_prodtime.DataPropertyName = "worktime";
-            this.cn_rc_prodtime.FillWeight = 80F;
-            this.cn_rc_prodtime.HeaderText = "Prod. time(min)";
-            this.cn_rc_prodtime.Name = "cn_rc_prodtime";
-            this.cn_rc_prodtime.Width = 80;
+            this.cn_rwbatch.DataPropertyName = "batch";
+            this.cn_rwbatch.HeaderText = "Batch";
+            this.cn_rwbatch.Name = "cn_rwbatch";
+            this.cn_rwbatch.ReadOnly = true;
             // 
-            // cn_rc_when
+            // cn_rwartid
             // 
-            this.cn_rc_when.DataPropertyName = "when";
-            this.cn_rc_when.HeaderText = "When";
-            this.cn_rc_when.Name = "cn_rc_when";
+            this.cn_rwartid.DataPropertyName = "artid";
+            this.cn_rwartid.FillWeight = 60F;
+            this.cn_rwartid.HeaderText = "Art. ID";
+            this.cn_rwartid.Name = "cn_rwartid";
+            this.cn_rwartid.Width = 60;
             // 
-            // cn_rc_repair_description
+            // cn_rwarticle
             // 
-            this.cn_rc_repair_description.DataPropertyName = "repair_description";
-            this.cn_rc_repair_description.HeaderText = "Repair description";
-            this.cn_rc_repair_description.Name = "cn_rc_repair_description";
+            this.cn_rwarticle.DataPropertyName = "article";
+            this.cn_rwarticle.FillWeight = 120F;
+            this.cn_rwarticle.HeaderText = "Article";
+            this.cn_rwarticle.Name = "cn_rwarticle";
+            this.cn_rwarticle.ReadOnly = true;
+            this.cn_rwarticle.Width = 120;
             // 
-            // cn_rc_repair_description_by
+            // cn_rwsecname
             // 
-            this.cn_rc_repair_description_by.DataPropertyName = "repair_description_by";
-            this.cn_rc_repair_description_by.HeaderText = "Repair description by";
-            this.cn_rc_repair_description_by.Name = "cn_rc_repair_description_by";
+            this.cn_rwsecname.DataPropertyName = "secname";
+            this.cn_rwsecname.HeaderText = "Sec. name";
+            this.cn_rwsecname.Name = "cn_rwsecname";
             // 
-            // cn_rc_repair_description_at
+            // cn_rwconforder
             // 
-            this.cn_rc_repair_description_at.DataPropertyName = "repair_description_at";
-            this.cn_rc_repair_description_at.HeaderText = "Repair description at";
-            this.cn_rc_repair_description_at.Name = "cn_rc_repair_description_at";
+            this.cn_rwconforder.DataPropertyName = "conforder";
+            this.cn_rwconforder.HeaderText = "Conf. order";
+            this.cn_rwconforder.Name = "cn_rwconforder";
+            this.cn_rwconforder.ReadOnly = true;
             // 
-            // cn_rc_visual_control_by
+            // dataGridViewTextBoxColumn16
             // 
-            this.cn_rc_visual_control_by.DataPropertyName = "visual_control_by";
-            this.cn_rc_visual_control_by.HeaderText = "Visual control by";
-            this.cn_rc_visual_control_by.Name = "cn_rc_visual_control_by";
+            this.dataGridViewTextBoxColumn16.DataPropertyName = "who";
+            this.dataGridViewTextBoxColumn16.FillWeight = 180F;
+            this.dataGridViewTextBoxColumn16.HeaderText = "Created by";
+            this.dataGridViewTextBoxColumn16.Name = "dataGridViewTextBoxColumn16";
+            this.dataGridViewTextBoxColumn16.Width = 180;
             // 
-            // cn_rc_visual_control_at
+            // dataGridViewTextBoxColumn29
             // 
-            this.cn_rc_visual_control_at.DataPropertyName = "visual_control_at";
-            this.cn_rc_visual_control_at.HeaderText = "Visual control at";
-            this.cn_rc_visual_control_at.Name = "cn_rc_visual_control_at";
+            this.dataGridViewTextBoxColumn29.DataPropertyName = "when";
+            this.dataGridViewTextBoxColumn29.HeaderText = "When";
+            this.dataGridViewTextBoxColumn29.Name = "dataGridViewTextBoxColumn29";
             // 
-            // cn_rc_repairby
+            // cn_rwState
             // 
-            this.cn_rc_repairby.DataPropertyName = "repairby";
-            this.cn_rc_repairby.HeaderText = "Repair by";
-            this.cn_rc_repairby.Name = "cn_rc_repairby";
+            this.cn_rwState.DataPropertyName = "state";
+            this.cn_rwState.HeaderText = "State";
+            this.cn_rwState.Name = "cn_rwState";
             // 
-            // cn_rc_repairat
+            // cn_rwclosedby
             // 
-            this.cn_rc_repairat.DataPropertyName = "repairat";
-            this.cn_rc_repairat.HeaderText = "Repair at";
-            this.cn_rc_repairat.Name = "cn_rc_repairat";
+            this.cn_rwclosedby.DataPropertyName = "closedby";
+            this.cn_rwclosedby.HeaderText = "Closed by";
+            this.cn_rwclosedby.Name = "cn_rwclosedby";
             // 
-            // cn_rc_validby
+            // cn_closedat
             // 
-            this.cn_rc_validby.DataPropertyName = "validby";
-            this.cn_rc_validby.HeaderText = "Valid by";
-            this.cn_rc_validby.Name = "cn_rc_validby";
+            this.cn_closedat.DataPropertyName = "closedat";
+            this.cn_closedat.HeaderText = "Closed at";
+            this.cn_closedat.Name = "cn_closedat";
             // 
-            // cn_rc_validat
+            // cn_rwconclusion
             // 
-            this.cn_rc_validat.DataPropertyName = "validat";
-            this.cn_rc_validat.HeaderText = "Valid at";
-            this.cn_rc_validat.Name = "cn_rc_validat";
+            this.cn_rwconclusion.DataPropertyName = "conclusion";
+            this.cn_rwconclusion.HeaderText = "Conclusion";
+            this.cn_rwconclusion.Name = "cn_rwconclusion";
             // 
-            // cn_rc_validstate
+            // cn_rwcomments
             // 
-            this.cn_rc_validstate.DataPropertyName = "validstate";
-            this.cn_rc_validstate.HeaderText = "Validstate";
-            this.cn_rc_validstate.Name = "cn_rc_validstate";
+            this.cn_rwcomments.DataPropertyName = "comments";
+            this.cn_rwcomments.HeaderText = "Comments";
+            this.cn_rwcomments.Name = "cn_rwcomments";
             // 
-            // cn_rc_comments
+            // mnu_rwLines
             // 
-            this.cn_rc_comments.DataPropertyName = "comments";
-            this.cn_rc_comments.HeaderText = "Comments";
-            this.cn_rc_comments.Name = "cn_rc_comments";
+            this.mnu_rwLines.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.mnu_rwLines.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.mni_rwFilterFor,
+            this.mni_rwSearch,
+            this.mni_rwFilterBy,
+            this.mni_rwFilterExcludingSel,
+            this.mni_rwRemoveFilter,
+            this.mni_rwCopy,
+            this.toolStripSeparator17,
+            this.mni_rwAdmin});
+            this.mnu_rwLines.Name = "mnu_Requests";
+            this.mnu_rwLines.Size = new System.Drawing.Size(211, 167);
+            this.mnu_rwLines.Opening += new System.ComponentModel.CancelEventHandler(this.mnu_rwLines_Opening);
             // 
-            // cn_rc_workerid
+            // mni_rwFilterFor
             // 
-            this.cn_rc_workerid.DataPropertyName = "workerid";
-            this.cn_rc_workerid.HeaderText = "workerid";
-            this.cn_rc_workerid.Name = "cn_rc_workerid";
-            this.cn_rc_workerid.Visible = false;
+            this.mni_rwFilterFor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.mni_rwFilterFor.Name = "mni_rwFilterFor";
+            this.mni_rwFilterFor.Size = new System.Drawing.Size(150, 23);
+            this.mni_rwFilterFor.TextChanged += new System.EventHandler(this.mni_rwFilterFor_TextChanged);
             // 
-            // cn_rc_conclusion
+            // mni_rwSearch
             // 
-            this.cn_rc_conclusion.DataPropertyName = "conclusion";
-            this.cn_rc_conclusion.HeaderText = "Conclusion";
-            this.cn_rc_conclusion.Name = "cn_rc_conclusion";
+            this.mni_rwSearch.Image = global::Odin.Global_Resourses.binoculars_8090;
+            this.mni_rwSearch.Name = "mni_rwSearch";
+            this.mni_rwSearch.Size = new System.Drawing.Size(210, 22);
+            this.mni_rwSearch.Text = "Search for record";
+            this.mni_rwSearch.Click += new System.EventHandler(this.mni_rwSearch_Click);
             // 
-            // cn_rc_closedby
+            // mni_rwFilterBy
             // 
-            this.cn_rc_closedby.DataPropertyName = "closedby";
-            this.cn_rc_closedby.HeaderText = "Closed by";
-            this.cn_rc_closedby.Name = "cn_rc_closedby";
+            this.mni_rwFilterBy.Image = global::Odin.Global_Resourses.FilterBySel;
+            this.mni_rwFilterBy.Name = "mni_rwFilterBy";
+            this.mni_rwFilterBy.Size = new System.Drawing.Size(210, 22);
+            this.mni_rwFilterBy.Text = "Filter by selection";
+            this.mni_rwFilterBy.Click += new System.EventHandler(this.mni_rwFilterBy_Click);
             // 
-            // cn_rc_closedat
+            // mni_rwFilterExcludingSel
             // 
-            this.cn_rc_closedat.DataPropertyName = "closedat";
-            this.cn_rc_closedat.HeaderText = "Closed at";
-            this.cn_rc_closedat.Name = "cn_rc_closedat";
+            this.mni_rwFilterExcludingSel.Image = global::Odin.Global_Resourses.scissors_3838;
+            this.mni_rwFilterExcludingSel.Name = "mni_rwFilterExcludingSel";
+            this.mni_rwFilterExcludingSel.Size = new System.Drawing.Size(210, 22);
+            this.mni_rwFilterExcludingSel.Text = "Filter excluding selection";
+            this.mni_rwFilterExcludingSel.Click += new System.EventHandler(this.mni_rwFilterExcludingSel_Click);
             // 
-            // cn_rc_state
+            // mni_rwRemoveFilter
             // 
-            this.cn_rc_state.DataPropertyName = "state";
-            this.cn_rc_state.HeaderText = "State";
-            this.cn_rc_state.Name = "cn_rc_state";
+            this.mni_rwRemoveFilter.Image = global::Odin.Global_Resourses.RemoveFilter;
+            this.mni_rwRemoveFilter.Name = "mni_rwRemoveFilter";
+            this.mni_rwRemoveFilter.Size = new System.Drawing.Size(210, 22);
+            this.mni_rwRemoveFilter.Text = "Remove filter";
+            this.mni_rwRemoveFilter.Click += new System.EventHandler(this.mni_rwRemoveFilter_Click);
             // 
-            // cn_rc_who
+            // mni_rwCopy
             // 
-            this.cn_rc_who.DataPropertyName = "who";
-            this.cn_rc_who.HeaderText = "Who";
-            this.cn_rc_who.Name = "cn_rc_who";
+            this.mni_rwCopy.Image = global::Odin.Global_Resourses.Copy_16x16;
+            this.mni_rwCopy.Name = "mni_rwCopy";
+            this.mni_rwCopy.Size = new System.Drawing.Size(210, 22);
+            this.mni_rwCopy.Text = "Copy";
+            this.mni_rwCopy.Click += new System.EventHandler(this.mni_rwCopy_Click);
             // 
-            // bn_cards
+            // toolStripSeparator17
             // 
-            this.bn_cards.AddNewItem = null;
-            this.bn_cards.CountItem = this.toolStripLabel7;
-            this.bn_cards.DeleteItem = null;
-            this.bn_cards.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.bn_cards.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.bn_cards.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripSeparator17.Name = "toolStripSeparator17";
+            this.toolStripSeparator17.Size = new System.Drawing.Size(207, 6);
+            // 
+            // mni_rwAdmin
+            // 
+            this.mni_rwAdmin.Image = global::Odin.Global_Resourses.Settings_24x24;
+            this.mni_rwAdmin.Name = "mni_rwAdmin";
+            this.mni_rwAdmin.Size = new System.Drawing.Size(210, 22);
+            this.mni_rwAdmin.Text = "List settings";
+            this.mni_rwAdmin.Click += new System.EventHandler(this.mni_rwAdmin_Click);
+            // 
+            // bn_ReworkCards
+            // 
+            this.bn_ReworkCards.AddNewItem = null;
+            this.bn_ReworkCards.CountItem = this.toolStripLabel7;
+            this.bn_ReworkCards.DeleteItem = null;
+            this.bn_ReworkCards.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.bn_ReworkCards.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.bn_ReworkCards.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.toolStripButton13,
             this.toolStripButton14,
             this.toolStripSeparator14,
@@ -2443,19 +2620,17 @@
             this.toolStripButton15,
             this.toolStripButton16,
             this.toolStripSeparator16,
-            this.toolStripButton17,
-            this.toolStripLabel8,
-            this.toolStripTextBox6});
-            this.bn_cards.Location = new System.Drawing.Point(0, 276);
-            this.bn_cards.MoveFirstItem = this.toolStripButton13;
-            this.bn_cards.MoveLastItem = this.toolStripButton16;
-            this.bn_cards.MoveNextItem = this.toolStripButton15;
-            this.bn_cards.MovePreviousItem = this.toolStripButton14;
-            this.bn_cards.Name = "bn_cards";
-            this.bn_cards.PositionItem = this.toolStripTextBox5;
-            this.bn_cards.Size = new System.Drawing.Size(941, 25);
-            this.bn_cards.TabIndex = 3;
-            this.bn_cards.Text = "bn_cards";
+            this.btn_rwExcel});
+            this.bn_ReworkCards.Location = new System.Drawing.Point(0, 316);
+            this.bn_ReworkCards.MoveFirstItem = this.toolStripButton13;
+            this.bn_ReworkCards.MoveLastItem = this.toolStripButton16;
+            this.bn_ReworkCards.MoveNextItem = this.toolStripButton15;
+            this.bn_ReworkCards.MovePreviousItem = this.toolStripButton14;
+            this.bn_ReworkCards.Name = "bn_ReworkCards";
+            this.bn_ReworkCards.PositionItem = this.toolStripTextBox5;
+            this.bn_ReworkCards.Size = new System.Drawing.Size(481, 25);
+            this.bn_ReworkCards.TabIndex = 4;
+            this.bn_ReworkCards.Text = "bindingNavigator1";
             // 
             // toolStripLabel7
             // 
@@ -2524,25 +2699,325 @@
             this.toolStripSeparator16.Name = "toolStripSeparator16";
             this.toolStripSeparator16.Size = new System.Drawing.Size(6, 25);
             // 
-            // toolStripButton17
+            // btn_rwExcel
             // 
-            this.toolStripButton17.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.toolStripButton17.Image = global::Odin.Global_Resourses.ExcelSpreadsheetSmall;
-            this.toolStripButton17.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.toolStripButton17.Name = "toolStripButton17";
-            this.toolStripButton17.Size = new System.Drawing.Size(23, 22);
-            this.toolStripButton17.Text = "Export into excel";
+            this.btn_rwExcel.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.btn_rwExcel.Image = global::Odin.Global_Resourses.ExcelSpreadsheetSmall;
+            this.btn_rwExcel.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.btn_rwExcel.Name = "btn_rwExcel";
+            this.btn_rwExcel.Size = new System.Drawing.Size(23, 22);
+            this.btn_rwExcel.Text = "Export into excel";
+            this.btn_rwExcel.Click += new System.EventHandler(this.btn_ExcelReworkCards_Click);
+            // 
+            // kryptonHeader2
+            // 
+            this.kryptonHeader2.Dock = System.Windows.Forms.DockStyle.Top;
+            this.kryptonHeader2.Location = new System.Drawing.Point(0, 0);
+            this.kryptonHeader2.Name = "kryptonHeader2";
+            this.kryptonHeader2.Size = new System.Drawing.Size(481, 36);
+            this.kryptonHeader2.TabIndex = 0;
+            this.kryptonHeader2.Values.Description = "";
+            this.kryptonHeader2.Values.Heading = "Cards";
+            this.kryptonHeader2.Values.Image = global::Odin.Global_Resourses.Form;
+            // 
+            // gv_ReworkCardDets
+            // 
+            this.gv_ReworkCardDets.AllowUserToAddRows = false;
+            this.gv_ReworkCardDets.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.gv_ReworkCardDets.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataGridViewTextBoxColumn1,
+            this.dataGridViewTextBoxColumn2,
+            this.cn_rddefect,
+            this.cn_rdrepair_description,
+            this.cn_rdrepairby,
+            this.cn_rdrepairat,
+            this.cn_rdvalidstate,
+            this.dataGridViewTextBoxColumn20,
+            this.dataGridViewTextBoxColumn21,
+            this.cn_rdcomments,
+            this.cn_rdwho,
+            this.dataGridViewTextBoxColumn18,
+            this.cn_visualcontrolby,
+            this.cn_visualcontrolat});
+            this.gv_ReworkCardDets.ContextMenuStrip = this.mnu_rdLines;
+            this.gv_ReworkCardDets.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.gv_ReworkCardDets.Location = new System.Drawing.Point(0, 36);
+            this.gv_ReworkCardDets.Name = "gv_ReworkCardDets";
+            this.gv_ReworkCardDets.RowHeadersWidth = 25;
+            this.gv_ReworkCardDets.Size = new System.Drawing.Size(457, 280);
+            this.gv_ReworkCardDets.TabIndex = 10;
+            // 
+            // dataGridViewTextBoxColumn1
+            // 
+            this.dataGridViewTextBoxColumn1.DataPropertyName = "id";
+            this.dataGridViewTextBoxColumn1.FillWeight = 5F;
+            this.dataGridViewTextBoxColumn1.HeaderText = "id";
+            this.dataGridViewTextBoxColumn1.Name = "dataGridViewTextBoxColumn1";
+            this.dataGridViewTextBoxColumn1.ReadOnly = true;
+            this.dataGridViewTextBoxColumn1.Visible = false;
+            this.dataGridViewTextBoxColumn1.Width = 5;
+            // 
+            // dataGridViewTextBoxColumn2
+            // 
+            this.dataGridViewTextBoxColumn2.DataPropertyName = "name";
+            this.dataGridViewTextBoxColumn2.HeaderText = "Name";
+            this.dataGridViewTextBoxColumn2.Name = "dataGridViewTextBoxColumn2";
+            // 
+            // cn_rddefect
+            // 
+            this.cn_rddefect.DataPropertyName = "defect";
+            this.cn_rddefect.HeaderText = "Defect";
+            this.cn_rddefect.Name = "cn_rddefect";
+            // 
+            // cn_rdrepair_description
+            // 
+            this.cn_rdrepair_description.DataPropertyName = "repair_description";
+            this.cn_rdrepair_description.HeaderText = "Repair description";
+            this.cn_rdrepair_description.Name = "cn_rdrepair_description";
+            // 
+            // cn_rdrepairby
+            // 
+            this.cn_rdrepairby.DataPropertyName = "repairby";
+            this.cn_rdrepairby.HeaderText = "Repair by";
+            this.cn_rdrepairby.Name = "cn_rdrepairby";
+            // 
+            // cn_rdrepairat
+            // 
+            this.cn_rdrepairat.DataPropertyName = "repairat";
+            this.cn_rdrepairat.HeaderText = "Repair at";
+            this.cn_rdrepairat.Name = "cn_rdrepairat";
+            // 
+            // cn_rdvalidstate
+            // 
+            this.cn_rdvalidstate.DataPropertyName = "validstate";
+            this.cn_rdvalidstate.HeaderText = "Valid state";
+            this.cn_rdvalidstate.Name = "cn_rdvalidstate";
+            // 
+            // dataGridViewTextBoxColumn20
+            // 
+            this.dataGridViewTextBoxColumn20.DataPropertyName = "validby";
+            this.dataGridViewTextBoxColumn20.HeaderText = "Valid by";
+            this.dataGridViewTextBoxColumn20.Name = "dataGridViewTextBoxColumn20";
+            // 
+            // dataGridViewTextBoxColumn21
+            // 
+            this.dataGridViewTextBoxColumn21.DataPropertyName = "validat";
+            this.dataGridViewTextBoxColumn21.HeaderText = "Valid at";
+            this.dataGridViewTextBoxColumn21.Name = "dataGridViewTextBoxColumn21";
+            // 
+            // cn_rdcomments
+            // 
+            this.cn_rdcomments.DataPropertyName = "comments";
+            this.cn_rdcomments.HeaderText = "Comments";
+            this.cn_rdcomments.Name = "cn_rdcomments";
+            // 
+            // cn_rdwho
+            // 
+            this.cn_rdwho.DataPropertyName = "createdby";
+            this.cn_rdwho.HeaderText = "Created by";
+            this.cn_rdwho.Name = "cn_rdwho";
+            // 
+            // dataGridViewTextBoxColumn18
+            // 
+            this.dataGridViewTextBoxColumn18.DataPropertyName = "when";
+            this.dataGridViewTextBoxColumn18.HeaderText = "Created at";
+            this.dataGridViewTextBoxColumn18.Name = "dataGridViewTextBoxColumn18";
+            // 
+            // cn_visualcontrolby
+            // 
+            this.cn_visualcontrolby.DataPropertyName = "visual_control_by";
+            this.cn_visualcontrolby.HeaderText = "Visual control by";
+            this.cn_visualcontrolby.Name = "cn_visualcontrolby";
+            // 
+            // cn_visualcontrolat
+            // 
+            this.cn_visualcontrolat.DataPropertyName = "visual_control_at";
+            this.cn_visualcontrolat.HeaderText = "Visual control at";
+            this.cn_visualcontrolat.Name = "cn_visualcontrolat";
+            // 
+            // mnu_rdLines
+            // 
+            this.mnu_rdLines.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.mnu_rdLines.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripTextBox8,
+            this.toolStripMenuItem1,
+            this.toolStripMenuItem2,
+            this.toolStripMenuItem3,
+            this.toolStripMenuItem4,
+            this.toolStripMenuItem5,
+            this.toolStripSeparator24,
+            this.toolStripMenuItem6});
+            this.mnu_rdLines.Name = "mnu_Requests";
+            this.mnu_rdLines.Size = new System.Drawing.Size(211, 167);
+            // 
+            // toolStripTextBox8
+            // 
+            this.toolStripTextBox8.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.toolStripTextBox8.Name = "toolStripTextBox8";
+            this.toolStripTextBox8.Size = new System.Drawing.Size(150, 23);
+            // 
+            // toolStripMenuItem1
+            // 
+            this.toolStripMenuItem1.Image = global::Odin.Global_Resourses.binoculars_8090;
+            this.toolStripMenuItem1.Name = "toolStripMenuItem1";
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(210, 22);
+            this.toolStripMenuItem1.Text = "Search for record";
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.Image = global::Odin.Global_Resourses.FilterBySel;
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(210, 22);
+            this.toolStripMenuItem2.Text = "Filter by selection";
+            // 
+            // toolStripMenuItem3
+            // 
+            this.toolStripMenuItem3.Image = global::Odin.Global_Resourses.scissors_3838;
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(210, 22);
+            this.toolStripMenuItem3.Text = "Filter excluding selection";
+            // 
+            // toolStripMenuItem4
+            // 
+            this.toolStripMenuItem4.Image = global::Odin.Global_Resourses.RemoveFilter;
+            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
+            this.toolStripMenuItem4.Size = new System.Drawing.Size(210, 22);
+            this.toolStripMenuItem4.Text = "Remove filter";
+            // 
+            // toolStripMenuItem5
+            // 
+            this.toolStripMenuItem5.Image = global::Odin.Global_Resourses.Copy_16x16;
+            this.toolStripMenuItem5.Name = "toolStripMenuItem5";
+            this.toolStripMenuItem5.Size = new System.Drawing.Size(210, 22);
+            this.toolStripMenuItem5.Text = "Copy";
+            // 
+            // toolStripSeparator24
+            // 
+            this.toolStripSeparator24.Name = "toolStripSeparator24";
+            this.toolStripSeparator24.Size = new System.Drawing.Size(207, 6);
+            // 
+            // toolStripMenuItem6
+            // 
+            this.toolStripMenuItem6.Image = global::Odin.Global_Resourses.Settings_24x24;
+            this.toolStripMenuItem6.Name = "toolStripMenuItem6";
+            this.toolStripMenuItem6.Size = new System.Drawing.Size(210, 22);
+            this.toolStripMenuItem6.Text = "List settings";
+            // 
+            // bn_ReworkCardDets
+            // 
+            this.bn_ReworkCardDets.AddNewItem = null;
+            this.bn_ReworkCardDets.CountItem = this.toolStripLabel8;
+            this.bn_ReworkCardDets.DeleteItem = null;
+            this.bn_ReworkCardDets.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.bn_ReworkCardDets.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.bn_ReworkCardDets.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripButton17,
+            this.toolStripButton18,
+            this.toolStripSeparator18,
+            this.toolStripTextBox6,
+            this.toolStripLabel8,
+            this.toolStripSeparator19,
+            this.toolStripButton19,
+            this.toolStripButton20,
+            this.toolStripSeparator20,
+            this.toolStripButton21});
+            this.bn_ReworkCardDets.Location = new System.Drawing.Point(0, 316);
+            this.bn_ReworkCardDets.MoveFirstItem = this.toolStripButton17;
+            this.bn_ReworkCardDets.MoveLastItem = this.toolStripButton20;
+            this.bn_ReworkCardDets.MoveNextItem = this.toolStripButton19;
+            this.bn_ReworkCardDets.MovePreviousItem = this.toolStripButton18;
+            this.bn_ReworkCardDets.Name = "bn_ReworkCardDets";
+            this.bn_ReworkCardDets.PositionItem = this.toolStripTextBox6;
+            this.bn_ReworkCardDets.Size = new System.Drawing.Size(457, 25);
+            this.bn_ReworkCardDets.TabIndex = 5;
+            this.bn_ReworkCardDets.Text = "bindingNavigator1";
             // 
             // toolStripLabel8
             // 
             this.toolStripLabel8.Name = "toolStripLabel8";
-            this.toolStripLabel8.Size = new System.Drawing.Size(77, 22);
-            this.toolStripLabel8.Text = "Selected sum";
+            this.toolStripLabel8.Size = new System.Drawing.Size(35, 22);
+            this.toolStripLabel8.Text = "of {0}";
+            this.toolStripLabel8.ToolTipText = "Total number of items";
+            // 
+            // toolStripButton17
+            // 
+            this.toolStripButton17.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton17.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton17.Image")));
+            this.toolStripButton17.Name = "toolStripButton17";
+            this.toolStripButton17.RightToLeftAutoMirrorImage = true;
+            this.toolStripButton17.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton17.Text = "Move first";
+            // 
+            // toolStripButton18
+            // 
+            this.toolStripButton18.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton18.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton18.Image")));
+            this.toolStripButton18.Name = "toolStripButton18";
+            this.toolStripButton18.RightToLeftAutoMirrorImage = true;
+            this.toolStripButton18.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton18.Text = "Move previous";
+            // 
+            // toolStripSeparator18
+            // 
+            this.toolStripSeparator18.Name = "toolStripSeparator18";
+            this.toolStripSeparator18.Size = new System.Drawing.Size(6, 25);
             // 
             // toolStripTextBox6
             // 
+            this.toolStripTextBox6.AccessibleName = "Position";
+            this.toolStripTextBox6.AutoSize = false;
             this.toolStripTextBox6.Name = "toolStripTextBox6";
-            this.toolStripTextBox6.Size = new System.Drawing.Size(100, 25);
+            this.toolStripTextBox6.Size = new System.Drawing.Size(50, 23);
+            this.toolStripTextBox6.Text = "0";
+            this.toolStripTextBox6.ToolTipText = "Current position";
+            // 
+            // toolStripSeparator19
+            // 
+            this.toolStripSeparator19.Name = "toolStripSeparator19";
+            this.toolStripSeparator19.Size = new System.Drawing.Size(6, 25);
+            // 
+            // toolStripButton19
+            // 
+            this.toolStripButton19.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton19.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton19.Image")));
+            this.toolStripButton19.Name = "toolStripButton19";
+            this.toolStripButton19.RightToLeftAutoMirrorImage = true;
+            this.toolStripButton19.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton19.Text = "Move next";
+            // 
+            // toolStripButton20
+            // 
+            this.toolStripButton20.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton20.Image = ((System.Drawing.Image)(resources.GetObject("toolStripButton20.Image")));
+            this.toolStripButton20.Name = "toolStripButton20";
+            this.toolStripButton20.RightToLeftAutoMirrorImage = true;
+            this.toolStripButton20.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton20.Text = "Move last";
+            // 
+            // toolStripSeparator20
+            // 
+            this.toolStripSeparator20.Name = "toolStripSeparator20";
+            this.toolStripSeparator20.Size = new System.Drawing.Size(6, 25);
+            // 
+            // toolStripButton21
+            // 
+            this.toolStripButton21.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+            this.toolStripButton21.Image = global::Odin.Global_Resourses.ExcelSpreadsheetSmall;
+            this.toolStripButton21.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.toolStripButton21.Name = "toolStripButton21";
+            this.toolStripButton21.Size = new System.Drawing.Size(23, 22);
+            this.toolStripButton21.Text = "Export into excel";
+            // 
+            // kryptonHeader3
+            // 
+            this.kryptonHeader3.Dock = System.Windows.Forms.DockStyle.Top;
+            this.kryptonHeader3.Location = new System.Drawing.Point(0, 0);
+            this.kryptonHeader3.Name = "kryptonHeader3";
+            this.kryptonHeader3.Size = new System.Drawing.Size(457, 36);
+            this.kryptonHeader3.TabIndex = 1;
+            this.kryptonHeader3.Values.Description = "";
+            this.kryptonHeader3.Values.Heading = "Reworks";
+            this.kryptonHeader3.Values.Image = global::Odin.Global_Resourses.Repair32x32;
             // 
             // kryptonHeaderGroup2
             // 
@@ -2940,6 +3415,11 @@
             this.kryptonSplitContainer2.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer2)).EndInit();
             this.kryptonSplitContainer2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gp_State.Panel)).EndInit();
+            this.gp_State.Panel.ResumeLayout(false);
+            this.gp_State.Panel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gp_State)).EndInit();
+            this.gp_State.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dn_Pages)).EndInit();
             this.dn_Pages.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.pg_Workers)).EndInit();
@@ -2985,17 +3465,28 @@
             this.kryptonHeaderGroup4.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).EndInit();
             this.kryptonPanel2.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.pg_Cards)).EndInit();
-            this.pg_Cards.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup6.Panel)).EndInit();
-            this.kryptonHeaderGroup6.Panel.ResumeLayout(false);
-            this.kryptonHeaderGroup6.Panel.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup6)).EndInit();
-            this.kryptonHeaderGroup6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.gv_cards)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bn_cards)).EndInit();
-            this.bn_cards.ResumeLayout(false);
-            this.bn_cards.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pg_ReworkCards)).EndInit();
+            this.pg_ReworkCards.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer3.Panel1)).EndInit();
+            this.kryptonSplitContainer3.Panel1.ResumeLayout(false);
+            this.kryptonSplitContainer3.Panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer3.Panel2)).EndInit();
+            this.kryptonSplitContainer3.Panel2.ResumeLayout(false);
+            this.kryptonSplitContainer3.Panel2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.kryptonSplitContainer3)).EndInit();
+            this.kryptonSplitContainer3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.gv_ReworkCards)).EndInit();
+            this.mnu_rwLines.ResumeLayout(false);
+            this.mnu_rwLines.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bn_ReworkCards)).EndInit();
+            this.bn_ReworkCards.ResumeLayout(false);
+            this.bn_ReworkCards.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.gv_ReworkCardDets)).EndInit();
+            this.mnu_rdLines.ResumeLayout(false);
+            this.mnu_rdLines.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.bn_ReworkCardDets)).EndInit();
+            this.bn_ReworkCardDets.ResumeLayout(false);
+            this.bn_ReworkCardDets.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup2.Panel)).EndInit();
             this.kryptonHeaderGroup2.Panel.ResumeLayout(false);
             this.kryptonHeaderGroup2.Panel.PerformLayout();
@@ -3017,7 +3508,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.miniToolStrip)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bs_Machines)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.bs_Repairs)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.bs_cards)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bs_ReworkCards)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bs_ReworkCardDets)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -3057,7 +3549,7 @@
         private ComponentFactory.Krypton.Toolkit.ButtonSpecAny btn_Refresh;
         private ComponentFactory.Krypton.Toolkit.ButtonSpecAny btn_Clear;
         private ComponentFactory.Krypton.Toolkit.KryptonSplitContainer kryptonSplitContainer1;
-        private ComponentFactory.Krypton.Toolkit.KryptonLabel kryptonLabel6;
+        private ComponentFactory.Krypton.Toolkit.KryptonLabel lbl_Launch;
         private CMB_Components.Launches.cmb_Launches cmb_Launches1;
         private ComponentFactory.Krypton.Toolkit.KryptonLabel lbl_Worker;
         private CMB_Components.Common.cmb_Common cmb_Worker;
@@ -3177,35 +3669,10 @@
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator9;
         private System.Windows.Forms.ToolStripMenuItem mni_macAdmin;
         private Global_Classes.SyncBindingSource bs_Machines;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macheadid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macline;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_mactopbot;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macpcbsn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macfeeder;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macprevlabel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macnewlabel;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macreplacedat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macreplacedby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
-        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn10;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_mactermprofiledate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_mactermprofileby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macpastedate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macpasteby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macmounterat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macmounterby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macovencheckat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macovencheckby;
         private ComponentFactory.Krypton.Navigator.KryptonPage pg_Repairs;
         private ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup kryptonHeaderGroup5;
         public ComponentFactory.Krypton.Toolkit.KryptonDataGridView gv_Repairs;
         private System.Windows.Forms.BindingNavigator bn_Repairs;
-        private System.Windows.Forms.BindingNavigator bn_cards;
         private System.Windows.Forms.ToolStripLabel toolStripLabel5;
         private System.Windows.Forms.ToolStripButton toolStripButton9;
         private System.Windows.Forms.ToolStripButton toolStripButton10;
@@ -3220,7 +3687,6 @@
         private System.Windows.Forms.ToolStripTextBox toolStripTextBox4;
         private ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup kryptonHeaderGroup4;
         private Global_Classes.SyncBindingSource bs_Repairs;
-        private Global_Classes.SyncBindingSource bs_cards;
         private System.Windows.Forms.ContextMenuStrip mnu_rLines;
         private System.Windows.Forms.ToolStripTextBox mni_rFilterFor;
         private System.Windows.Forms.ToolStripMenuItem mni_rSearch;
@@ -3251,17 +3717,55 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_r306;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_r307;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_r311;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_r312;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_314;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_r316;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_399;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_r312;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_rprodplace;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwhen;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_rheadid;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_rworkerid;
-        private ComponentFactory.Krypton.Navigator.KryptonPage pg_Cards;
-        private ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup kryptonHeaderGroup6;
-        public ComponentFactory.Krypton.Toolkit.KryptonDataGridView gv_cards;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macheadid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macline;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_mactopbot;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macpcbsn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macfeeder;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macprevlabel;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macnewlabel;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macreplacedat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macreplacedby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn7;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn8;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn9;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn10;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_mactermprofiledate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_mactermprofileby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macpastedate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macpasteby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macmounterat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macmounterby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macovencheckat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_macovencheckby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_feederloadat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_feederloadby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_feederunloadat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_feederunloadby;
+        private ComponentFactory.Krypton.Navigator.KryptonPage pg_ReworkCards;
+        private ComponentFactory.Krypton.Toolkit.KryptonSplitContainer kryptonSplitContainer3;
+        private ComponentFactory.Krypton.Toolkit.KryptonHeader kryptonHeader2;
+        private ComponentFactory.Krypton.Toolkit.KryptonHeader kryptonHeader3;
+        public ComponentFactory.Krypton.Toolkit.KryptonDataGridView gv_ReworkCards;
+        private System.Windows.Forms.ContextMenuStrip mnu_rwLines;
+        private System.Windows.Forms.ToolStripTextBox mni_rwFilterFor;
+        private System.Windows.Forms.ToolStripMenuItem mni_rwSearch;
+        private System.Windows.Forms.ToolStripMenuItem mni_rwFilterBy;
+        private System.Windows.Forms.ToolStripMenuItem mni_rwFilterExcludingSel;
+        private System.Windows.Forms.ToolStripMenuItem mni_rwRemoveFilter;
+        private System.Windows.Forms.ToolStripMenuItem mni_rwCopy;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator17;
+        private System.Windows.Forms.ToolStripMenuItem mni_rwAdmin;
+        private System.Windows.Forms.BindingNavigator bn_ReworkCards;
         private System.Windows.Forms.ToolStripLabel toolStripLabel7;
         private System.Windows.Forms.ToolStripButton toolStripButton13;
         private System.Windows.Forms.ToolStripButton toolStripButton14;
@@ -3271,32 +3775,65 @@
         private System.Windows.Forms.ToolStripButton toolStripButton15;
         private System.Windows.Forms.ToolStripButton toolStripButton16;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator16;
-        private System.Windows.Forms.ToolStripButton toolStripButton17;
+        private System.Windows.Forms.ToolStripButton btn_rwExcel;
+        private Global_Classes.SyncBindingSource bs_ReworkCards;
+        private ComponentFactory.Krypton.Toolkit.KryptonGroupBox gp_State;
+        private ComponentFactory.Krypton.Toolkit.KryptonRadioButton rb_All;
+        private ComponentFactory.Krypton.Toolkit.KryptonRadioButton rb_Closed;
+        private ComponentFactory.Krypton.Toolkit.KryptonRadioButton rb_Active;
+        private ComponentFactory.Krypton.Toolkit.KryptonLabel lbl_ReworkCard;
+        private CMB_Components.Common.cmb_Common cmb_ReworkCard;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwname;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwserial;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwanalog;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwbatch;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwartid;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwarticle;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwsecname;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwconforder;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn16;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn29;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwState;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwclosedby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_closedat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwconclusion;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rwcomments;
+        public ComponentFactory.Krypton.Toolkit.KryptonDataGridView gv_ReworkCardDets;
+        private System.Windows.Forms.BindingNavigator bn_ReworkCardDets;
         private System.Windows.Forms.ToolStripLabel toolStripLabel8;
+        private System.Windows.Forms.ToolStripButton toolStripButton17;
+        private System.Windows.Forms.ToolStripButton toolStripButton18;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator18;
         private System.Windows.Forms.ToolStripTextBox toolStripTextBox6;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_id;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_serial;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_headid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_headname;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_defect;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_prodtime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_when;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_repair_description;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_repair_description_by;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_repair_description_at;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_visual_control_by;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_visual_control_at;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_repairby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_repairat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_validby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_validat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_validstate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_comments;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_workerid;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_conclusion;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_closedby;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_closedat;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_state;
-        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rc_who;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator19;
+        private System.Windows.Forms.ToolStripButton toolStripButton19;
+        private System.Windows.Forms.ToolStripButton toolStripButton20;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator20;
+        private System.Windows.Forms.ToolStripButton toolStripButton21;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rddefect;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rdrepair_description;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rdrepairby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rdrepairat;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rdvalidstate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn20;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn21;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rdcomments;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_rdwho;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn18;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_visualcontrolby;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_visualcontrolat;
+        private System.Windows.Forms.ContextMenuStrip mnu_rdLines;
+        private System.Windows.Forms.ToolStripTextBox toolStripTextBox8;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem1;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem2;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem4;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem5;
+        private System.Windows.Forms.ToolStripSeparator toolStripSeparator24;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem6;
+        private Global_Classes.SyncBindingSource bs_ReworkCardDets;
     }
 }
