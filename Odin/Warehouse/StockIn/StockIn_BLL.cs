@@ -102,7 +102,7 @@ namespace Odin.Warehouse.StockIn
 
             try
             {
-                if (_res != 0 && (Convert.ToString(Helper.GetOneRecord("SELECT msl FROM BAS_Articles WHERE artid = " + artid))).Trim().Equals("V", StringComparison.OrdinalIgnoreCase))
+                if (_res != 0 && (Convert.ToString(Helper.GetOneRecord("SELECT msl FROM BAS_Articles WHERE id  = " + artid))).Trim().Equals("V", StringComparison.OrdinalIgnoreCase))
                 {
                     Helper myHelper = new Helper();
                     DAL_Functions dalFunc = new DAL_Functions();
