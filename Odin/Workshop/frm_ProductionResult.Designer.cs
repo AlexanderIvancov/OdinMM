@@ -382,7 +382,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bs_Machines)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bs_Repairs)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.bs_cards)).BeginInit();
-
             this.SuspendLayout();
             // 
             // kryptonPanel1
@@ -947,7 +946,7 @@
             this.pg_Machines,
             this.pg_Repairs,
             this.pg_Cards});
-            this.dn_Pages.SelectedIndex = 2;
+            this.dn_Pages.SelectedIndex = 3;
             this.dn_Pages.Size = new System.Drawing.Size(945, 368);
             this.dn_Pages.TabIndex = 11;
             this.dn_Pages.Text = "kryptonDockableNavigator1";
@@ -2217,6 +2216,7 @@
             this.pg_Cards.Text = "Rework Cards";
             this.pg_Cards.ToolTipTitle = "Page ToolTip";
             this.pg_Cards.UniqueName = "E6C2B3851B00444D7D9346CFE514EF66";
+            this.pg_Cards.Visible = false;
             // 
             // kryptonHeaderGroup6
             // 
@@ -2365,10 +2365,10 @@
             this.cn_rc_repairat.HeaderText = "Repair at";
             this.cn_rc_repairat.Name = "cn_rc_repairat";
             // 
-            // validby
+            // cn_rc_validby
             // 
-            this.cn_rc_validby.HeaderText = "Valid by";
             this.cn_rc_validby.DataPropertyName = "validby";
+            this.cn_rc_validby.HeaderText = "Valid by";
             this.cn_rc_validby.Name = "cn_rc_validby";
             // 
             // cn_rc_validat
@@ -2979,9 +2979,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.bn_Repairs)).EndInit();
             this.bn_Repairs.ResumeLayout(false);
             this.bn_Repairs.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.bn_cards)).EndInit();
-            this.bn_cards.ResumeLayout(false);
-            this.bn_cards.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup4.Panel)).EndInit();
             this.kryptonHeaderGroup4.Panel.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup4)).EndInit();
@@ -2996,6 +2993,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup6)).EndInit();
             this.kryptonHeaderGroup6.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.gv_cards)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.bn_cards)).EndInit();
+            this.bn_cards.ResumeLayout(false);
+            this.bn_cards.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonHeaderGroup2.Panel)).EndInit();
             this.kryptonHeaderGroup2.Panel.ResumeLayout(false);
             this.kryptonHeaderGroup2.Panel.PerformLayout();
