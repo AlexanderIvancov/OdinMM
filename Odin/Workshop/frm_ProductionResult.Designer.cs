@@ -2345,9 +2345,7 @@
             this.txt_Legend.Size = new System.Drawing.Size(192, 301);
             this.txt_Legend.StateCommon.Back.Color1 = System.Drawing.Color.WhiteSmoke;
             this.txt_Legend.TabIndex = 0;
-            this.txt_Legend.Text = "301\tĪsslēgums\n302\tNepielodēts\n303\tPolaritāte\n304\tKapakmens\n305\tIztrūkst\n306\tNobīd" +
-    "e\n307\tNe tas k-ts\n311\tNepareizs k-ta augstums\n312          Neviendabīga lode\n316" +
-    "\tSabojāts k-ts";
+            this.txt_Legend.Text = "301\tКороткое замыкание\n302\tНе припаян\n303\tПолярность\n304\tНадгробие\n305\tОтсутствует\n306\tСмещение\n307\tНе тот компонент\n311\tНеправильная высота компонента\n312          Неоднородный шарик\n316\tПовреждённый компонент";
             // 
             // pg_ReworkCards
             // 
