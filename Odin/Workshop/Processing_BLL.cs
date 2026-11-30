@@ -576,6 +576,24 @@ namespace Odin.Workshop
 
             return Helper.QuerySP(query, sqlparams.ToArray());
         }
+        public static DataTable getProductionRepairCards(string _serial, int _batchid, int _artid, int _workerid, string _datefrom, string _datetill)
+        {
+            string query = "sp_SelectProductionRepairCards";
+
+            var sqlparams = new List<SqlParameter>
+            {
+
+                new SqlParameter("@batchid",SqlDbType.Int){Value = _batchid },
+                new SqlParameter("@artid",SqlDbType.Int){Value = _artid },
+                new SqlParameter("@workerid",SqlDbType.Int){Value = _workerid },
+                new SqlParameter("@datefrom",SqlDbType.NVarChar){Value = _datefrom },
+                new SqlParameter("@datetill",SqlDbType.NVarChar){Value = _datetill },
+                new SqlParameter("@serial", SqlDbType.NVarChar, 50) { Value = _serial ?? "" }
+            };
+
+            return Helper.QuerySP(query, sqlparams.ToArray());
+        }
+
 
         public static DataTable getProductionResultsMachine(string _serial, int _launchid, int _batchid, int _conforderid, int _artid,
                                                     int _typeid, int _workerid, string _datefrom, string _datetill)
