@@ -621,6 +621,47 @@ namespace Odin.Workshop
 
             return Helper.QuerySP(query, sqlparams.ToArray());
         }
+
+        public static DataTable getProductionReworkCards(string _name, string _serial, int _batchid, int _conforderid, int _artid,
+                                                   int _typeid, int _stateid, string _datefrom, string _datetill)
+        {
+            string query = "sp_SelectProductionReworkCards";
+
+            var sqlparams = new List<SqlParameter>
+            {
+                new SqlParameter("@name",SqlDbType.NVarChar){Value = _name },
+                new SqlParameter("@serial",SqlDbType.NVarChar){Value = _serial },
+                new SqlParameter("@batchid",SqlDbType.Int){Value = _batchid },
+                new SqlParameter("@conforderid",SqlDbType.Int){Value = _conforderid },
+                new SqlParameter("@artid",SqlDbType.Int){Value = _artid },
+                new SqlParameter("@typeid",SqlDbType.Int){Value = _typeid },
+                new SqlParameter("@stateid",SqlDbType.Int){Value = _stateid },
+                new SqlParameter("@datefrom",SqlDbType.NVarChar){Value = _datefrom },
+                new SqlParameter("@datetill",SqlDbType.NVarChar){Value = _datetill }
+            };
+
+            return Helper.QuerySP(query, sqlparams.ToArray());
+        }
+        public static DataTable getProductionReworkCardDets(int _id, int _batchid, int _conforderid, int _artid,
+                                                  int _typeid, int _stateid, string _datefrom, string _datetill)
+        {
+            string query = "sp_SelectProductionReworkDets";
+
+            var sqlparams = new List<SqlParameter>
+            {
+                new SqlParameter("@id",SqlDbType.NVarChar){Value = _id },
+                new SqlParameter("@batchid",SqlDbType.Int){Value = _batchid },
+                new SqlParameter("@conforderid",SqlDbType.Int){Value = _conforderid },
+                new SqlParameter("@artid",SqlDbType.Int){Value = _artid },
+                new SqlParameter("@typeid",SqlDbType.Int){Value = _typeid },
+                new SqlParameter("@stateid",SqlDbType.Int){Value = _stateid },
+                new SqlParameter("@datefrom",SqlDbType.NVarChar){Value = _datefrom },
+                new SqlParameter("@datetill",SqlDbType.NVarChar){Value = _datetill }
+
+            };
+
+            return Helper.QuerySP(query, sqlparams.ToArray());
+        }
         #endregion
 
         #region Workplaces
