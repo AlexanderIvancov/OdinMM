@@ -152,7 +152,6 @@ namespace Odin.Register
             sqlConn.Close();
 
 
-
             return _res;
         }
         public int AddArticlePF()

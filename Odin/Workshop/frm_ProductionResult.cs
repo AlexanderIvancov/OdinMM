@@ -140,7 +140,19 @@ namespace Odin.Workshop
             //        row.DefaultCellStyle.BackColor = Color.FromArgb(192, 255, 192);
             //}
         }
-        
+        public void SetCellsColorCards()
+        {
+            //foreach (DataGridViewRow row in this.gv_List.Rows)
+            //{
+            //    if (Convert.ToInt32(row.Cells["cn_islast"].Value) == -1)
+            //        row.DefaultCellStyle.BackColor = Color.Gold;
+
+            //    if (Convert.ToInt32(row.Cells["cn_isapproved"].Value) == -1)
+            //        row.DefaultCellStyle.BackColor = Color.FromArgb(192, 255, 192);
+            //}
+        }
+
+
         public void LoadColumns(DataGridView grid)
         {
             DAL.UserLogin = System.Environment.UserName;
@@ -202,8 +214,7 @@ namespace Odin.Workshop
                 chk_ConcOperations.Visible = false;
                 chk_Sum.Visible = false;
             }
-
-            else
+            if (dn_Pages.SelectedPage == pg_Machines)
             {
                 cmb_Lines.Visible = true;
                 lbl_Line.Visible = true;
@@ -213,6 +224,24 @@ namespace Odin.Workshop
                 lbl_Serial.Visible = false;
                 chk_ConcOperations.Visible = true;
                 chk_Sum.Visible = true;
+            }
+            else
+            {
+                cmb_Lines.Visible = false;
+                lbl_Line.Visible = false;
+                cmb_Launches1.Visible = false;
+                kryptonLabel6.Visible = false;
+                cmb_SalesOrdersWithLines1.Visible = false;
+                kryptonLabel1.Visible = false;
+                cmb_Types1.Visible = false;
+                kryptonLabel4.Visible = false;
+                cmb_Worker.Visible = true;
+                lbl_Worker.Visible = true;
+                txt_Serial.Visible = true;
+                lbl_Serial.Visible = true;
+                chk_ConcOperations.Visible = false;
+                chk_Sum.Visible = false;
+
             }
 
         }
@@ -863,6 +892,25 @@ namespace Odin.Workshop
 
         }
 
+        public void bw_CardList(object sender, DoWorkEventArgs e)
+        {
+            var datar = Processing_BLL.getProductionRepairCards(txt_Serial.Text, cmb_Batches1.BatchId, cmb_Articles1.ArticleId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(), txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
+
+            gv_cards.ThreadSafeCall(delegate
+            {
+                gv_cards.AutoGenerateColumns = false;
+                bs_cards.DataSource = datar;
+                gv_cards.DataSource = bs_cards;
+
+            });
+
+            //Materials
+            bn_cards.ThreadSafeCall(delegate
+            {
+                bn_cards.BindingSource = bs_cards;
+            });
+
+        }
         private void btn_Clear_Click(object sender, EventArgs e)
         {
             ClearFilter();
@@ -874,6 +922,7 @@ namespace Odin.Workshop
             LoadColumns(gv_Materials);
             LoadColumns(gv_Machines);
             LoadColumns(gv_Repairs);
+            LoadColumns(gv_cards);
             txt_DateFrom.Value = null;// Convert.ToDateTime("01/01/2000");
             txt_DateTill.Value = null;
         }
@@ -913,7 +962,7 @@ namespace Odin.Workshop
                 gv_Repairs.ThreadSafeCall(delegate { SetCellsColorRepairs(); });
 
             }
-            else
+            if (dn_Pages.SelectedPage == pg_Machines)
             {
                 DataGridViewColumn oldColumn = gv_Machines.SortedColumn;
                 var dir = Helper.SaveDirection(gv_Machines);
@@ -923,6 +972,17 @@ namespace Odin.Workshop
                 Helper.RestoreDirection(gv_Machines, oldColumn, dir);
 
                 gv_Machines.ThreadSafeCall(delegate { SetCellsColorMachine(); });
+            }
+            else
+            {
+                DataGridViewColumn oldColumn = gv_cards.SortedColumn;
+                var dir = Helper.SaveDirection(gv_cards);
+
+                bwStart(bw_CardList);
+
+                Helper.RestoreDirection(gv_cards, oldColumn, dir);
+
+                gv_cards.ThreadSafeCall(delegate { SetCellsColorCards(); });
             }
 
 

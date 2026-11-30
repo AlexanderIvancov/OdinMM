@@ -100,6 +100,28 @@ namespace Odin.Warehouse.StockIn
             _res = Convert.ToInt32(sqlComm.Parameters["@insertedid"].Value);
             sqlConn.Close();
 
+            try
+            {
+                if (_res != 0 && (Convert.ToString(Helper.GetOneRecord("SELECT msl FROM BAS_Articles WHERE id  = " + artid))).Trim().Equals("V", StringComparison.OrdinalIgnoreCase))
+                {
+                    Helper myHelper = new Helper();
+                    DAL_Functions dalFunc = new DAL_Functions();
+
+                    string emailaddresses = dalFunc.EmailAddressesByType(26);
+                    if (!string.IsNullOrEmpty(emailaddresses))
+                    {
+                        string subject = "Article: " + artid;
+                        string body = "\r\nArticle: " + artid
+                            + "\r\nName: " + suparticle
+                            + "\r\nMSL: V"
+                            + "\r\nSaved by: " + Environment.UserName
+                            + "\r\nDate: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+
+                        myHelper.SendMessage(emailaddresses, subject, body);
+                    }
+                }
+            }
+            catch { }
             return _res;
         }
 
