@@ -2792,6 +2792,18 @@
       <SubType>Component</SubType>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Compile>
+    <Compile Include="Warehouse\Movements\frm_EditMSDBaking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Warehouse\Movements\frm_EditMSDBaking.Designer.cs">
+      <DependentUpon>frm_EditMSDBaking.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Warehouse\Movements\frm_MSDBaking.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Warehouse\Movements\frm_MSDBaking.Designer.cs">
+      <DependentUpon>frm_MSDBaking.cs</DependentUpon>
+    </Compile>
     <Compile Include="Warehouse\Movements\frm_MovePDA.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -4564,6 +4576,12 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Warehouse\Deliveries\frm_SelectOrders.resx">
       <DependentUpon>frm_SelectOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warehouse\Movements\frm_EditMSDBaking.resx">
+      <DependentUpon>frm_EditMSDBaking.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Warehouse\Movements\frm_MSDBaking.resx">
+      <DependentUpon>frm_MSDBaking.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Warehouse\Packing\frm_Packing.resx">
       <DependentUpon>frm_Packing.cs</DependentUpon>

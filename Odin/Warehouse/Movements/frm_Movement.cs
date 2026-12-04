@@ -670,7 +670,7 @@ namespace Odin.Warehouse.Movements
         private void btn_OK_Click(object sender, EventArgs e)
         {
             bool _test = true;
-           
+
             if (cmb_Batches1.BatchId != cmb_Batches2.BatchId)
             {
                 DialogResult result1 = KryptonTaskDialog.Show("Deallocation warning!",
@@ -680,7 +680,6 @@ namespace Odin.Warehouse.Movements
                                                                 TaskDialogButtons.Yes |
                                                                 TaskDialogButtons.No);
                 _test = result1 == DialogResult.Yes;
-
             }
 
             if (_test == true)
@@ -688,6 +687,26 @@ namespace Odin.Warehouse.Movements
                 int _res = cmb_MoveDocs1.MoveDocId;
                 if (cmb_Places1.PlaceId != 0)
                 {
+                    foreach (DataGridViewRow row in this.gv_List.Rows)
+                    {
+                        int currentPlaceId = 0;
+                        if (row.Cells["cn_placeid"].Value != null && row.Cells["cn_placeid"].Value != DBNull.Value)
+                            int.TryParse(row.Cells["cn_placeid"].Value.ToString(), out currentPlaceId);
+
+                        int labelId = Convert.ToInt32(row.Cells["cn_label"].Value);
+
+                        if (currentPlaceId == 5701 && !IsMovementAllowed(labelId))
+                        {
+                            KryptonTaskDialog.Show(
+                                "Movement is not allowed!",
+                                "Cannot move label from MSL cabinet (5701)",
+                                "Label " + labelId + " does not have 'Allow movement' checked in MSD Baking.",
+                                MessageBoxIcon.Error,
+                                TaskDialogButtons.OK);
+                            return;
+                        }
+                    }
+
                     foreach (DataGridViewRow row in this.gv_List.Rows)
                     {
                         if (row.Cells["cn_qtytomove"].Value != null
@@ -711,17 +730,15 @@ namespace Odin.Warehouse.Movements
                             }
                             catch
                             {
-
                                 DialogResult result = KryptonTaskDialog.Show("Quantity deallocation line warning!",
                                                                     "Saving of line impossible!",
                                                                     "Please check line: " + row.Index.ToString(),
                                                                     MessageBoxIcon.Warning,
                                                                     TaskDialogButtons.OK);
-
                             }
-
                         }
                     }
+
                     if (_res != 0)
                     {
                         //Sending letter about stockout for fixed assets
@@ -737,7 +754,7 @@ namespace Odin.Warehouse.Movements
                             string strMessage = "";
                             string emailaddresses = "";
                             emailaddresses = DAL.EmailAddressesByType(8);
-                           
+
                             while (reader.Read())
                             {
                                 strMessage = strMessage + "\r\nLabel: " + reader["labelid"].ToString();
@@ -749,7 +766,6 @@ namespace Odin.Warehouse.Movements
                                 strMessage = strMessage + "\r\nUnit price: " + reader["unitprice"].ToString();
                                 strMessage = strMessage + "\r\nPlace from: " + reader["placefrom"].ToString() + ", Resp. person: " + reader["resppersonfrom"].ToString();
                                 strMessage = strMessage + "\r\nPlace to: " + reader["placeto"].ToString() + ", Resp. person: " + reader["resppersonto"].ToString();
-
                             }
 
                             reader.Close();
@@ -757,9 +773,34 @@ namespace Odin.Warehouse.Movements
                             {
                                 MyHelper.SendMessage(emailaddresses, "Fixed asset stock movement!", strMessage);
                             }
-
                         }
                         sqlConn.Close();
+
+                        if (cmb_Places1.PlaceId == 5701)
+                        {
+                            string emailaddresses = DAL.EmailAddressesByType(27);
+                            if (!string.IsNullOrEmpty(emailaddresses))
+                            {
+                                string mslMessage = "The following labels have been moved to the MSD Baking:\r\n";
+
+                                foreach (DataGridViewRow row in this.gv_List.Rows)
+                                {
+                                    if (row.Cells["cn_qtytomove"].Value != null
+                                        && !string.IsNullOrEmpty(row.Cells["cn_qtytomove"].Value.ToString())
+                                        && Convert.ToDouble(row.Cells["cn_qtytomove"].Value) > 0)
+                                    {
+                                        mslMessage += string.Format(
+                                            "\r\nLabel: {0}, Qty: {1}",
+                                            row.Cells["cn_label"].Value,
+                                            row.Cells["cn_qtytomove"].Value);
+                                    }
+                                }
+
+                                mslMessage += "\r\n\r\nMoved by: " + Environment.UserName;
+
+                                MyHelper.SendMessage(emailaddresses, "Movement to MSL cabinet", mslMessage);
+                            }
+                        }
                     }
 
                     bwStart(bw_List);
@@ -775,11 +816,22 @@ namespace Odin.Warehouse.Movements
                                                                     "Place for movement is not selected.",
                                                                     MessageBoxIcon.Warning,
                                                                     TaskDialogButtons.OK);
-
                 }
             }
         }
-
+        private bool IsMovementAllowed(int labelId)
+        {
+            using (var sqlConn = new SqlConnection(sConnStr))
+            using (var sqlComm = new SqlCommand(
+                "SELECT TOP 1 ISNULL(AllowMovement, 0) FROM [dbo].[STO_MSDBaking] WHERE labelid = @labelid ORDER BY id DESC",
+                sqlConn))
+            {
+                sqlComm.Parameters.AddWithValue("@labelid", labelId);
+                sqlConn.Open();
+                object res = sqlComm.ExecuteScalar();
+                return res != null && res != DBNull.Value && Convert.ToBoolean(res);
+            }
+        }
         private void frm_Movement_Resize(object sender, EventArgs e)
         {
             if (_Main.WindowState == FormWindowState.Maximized)

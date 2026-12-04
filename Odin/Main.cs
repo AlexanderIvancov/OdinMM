@@ -145,6 +145,7 @@ namespace Odin
         frm_Packing Packing = null;
         frm_LaunchPassport LaunchPassport = null;
         frm_LaunchPassportComments LaunchPassportComments = null;
+        frm_MSDBaking MSDBaking = null;
         frm_DataCollection DataCollection = null;
         frm_WorkerDC WorkerDC = null;
         frm_WorkerDCOper WorkerDCOper = null;
@@ -1203,6 +1204,18 @@ namespace Odin
             LaunchPassportComments = new frm_LaunchPassportComments();
             LaunchPassportComments._frm_Main = this;
             LaunchPassportComments.Show(pn_Main);
+        }
+
+        private void btn_MSDBaking_Click(object sender, EventArgs e)
+        {
+            foreach (var f in MdiChildren.Where(f => f.Name == "frm_MSDBaking"))
+            {
+                f.BringToFront();
+                return;
+            }
+            MSDBaking = new frm_MSDBaking();
+            MSDBaking._frm_Main = this;
+            MSDBaking.Show(pn_Main);
         }
 
         private void btn_Worker_Click(object sender, EventArgs e)
