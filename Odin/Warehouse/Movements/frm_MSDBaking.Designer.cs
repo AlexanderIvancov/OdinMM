@@ -593,7 +593,7 @@
             this.btn_EditCom.ImageTransparentColor = System.Drawing.Color.Magenta;
             this.btn_EditCom.Name = "btn_EditCom";
             this.btn_EditCom.Size = new System.Drawing.Size(23, 22);
-            this.btn_EditCom.Text = "Edit comments";
+            this.btn_EditCom.Text = "Edit MSD Baking";
             this.btn_EditCom.Click += new System.EventHandler(this.btn_EditCom_Click);
             // 
             // btn_ExcelC
@@ -605,16 +605,6 @@
             this.btn_ExcelC.Size = new System.Drawing.Size(23, 22);
             this.btn_ExcelC.Text = "Export into excel";
             this.btn_ExcelC.Click += new System.EventHandler(this.btn_ExcelC_Click);
-            // 
-            // btn_DeleteCom
-            // 
-            this.btn_DeleteCom.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-            this.btn_DeleteCom.Image = global::Odin.Global_Resourses.bindingNavigatorDeleteItem_Image;
-            this.btn_DeleteCom.ImageTransparentColor = System.Drawing.Color.Magenta;
-            this.btn_DeleteCom.Name = "btn_DeleteCom";
-            this.btn_DeleteCom.Size = new System.Drawing.Size(23, 22);
-            this.btn_DeleteCom.Text = "Delete comments";
-            this.btn_DeleteCom.Visible = false;
             // 
             // kryptonSplitContainer1
             // 
@@ -750,8 +740,8 @@
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "frm_MSDBaking";
             this.PaletteMode = ComponentFactory.Krypton.Toolkit.PaletteMode.Office2010Silver;
-            this.TabText = "Launch comments review";
-            this.Text = "Launch comments review";
+            this.TabText = "MSD Baking";
+            this.Text = "MSD Baking";
             this.Load += new System.EventHandler(this.frm_LaunchPassportComments_Load);
             ((System.ComponentModel.ISupportInitialize)(this.miniToolStrip)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonDockableWorkspace1)).EndInit();

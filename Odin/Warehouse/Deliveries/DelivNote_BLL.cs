@@ -79,6 +79,23 @@ namespace Odin.Warehouse.Deliveries
             return _res;
         }
 
+        public int GetArticleTNVEDId(int artid, DateTime date)
+        {
+            using (var conn = new SqlConnection(sConnStr))
+            using (var cmd = new SqlCommand("SELECT dbo.GetArticleTNVEDId(@artid, @date) AS id", conn))
+            {
+                cmd.Parameters.Add("@artid", SqlDbType.Int).Value = artid;
+                cmd.Parameters.Add("@date", SqlDbType.DateTime).Value = date;
+                conn.Open();
+
+                var result = cmd.ExecuteScalar();
+                if (result == null || result == DBNull.Value)
+                    return 0;
+
+                return Convert.ToInt32(result);
+            }
+        }
+
         public int AddDeliveryLine(int headid, int artid, int coid, string custarticle,
                                     double qty, double coefconv, int unitid, double unitprice,
                                     string comments, double netweight, double brutweight,
