@@ -85,28 +85,6 @@
             this.btn_Refresh = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
             this.btn_Clear = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
             this.gv_List = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
-            this.cn_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_article = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_secname = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_description = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_unit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_comments = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_type = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_weight = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_storagerules = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_stornorm = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_reffirm = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_department = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_isactive = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_barg = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_stage = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_msl = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_custcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_warning = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.cn_certState = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_imagepath = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_fulltype = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_aliases = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bn_List = new System.Windows.Forms.BindingNavigator(this.components);
             this.bindingNavigatorCountItem = new System.Windows.Forms.ToolStripLabel();
             this.bindingNavigatorMoveFirstItem = new System.Windows.Forms.ToolStripButton();
@@ -136,6 +114,29 @@
             this.btn_BOM = new ComponentFactory.Krypton.Toolkit.KryptonButton();
             this.btn_General = new ComponentFactory.Krypton.Toolkit.KryptonButton();
             this.bs_List = new Odin.Global_Classes.SyncBindingSource();
+            this.cn_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_article = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_secname = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_description = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_unit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_comments = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_type = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_weight = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_storagerules = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_stornorm = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_reffirm = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_department = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_isactive = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_barg = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_stage = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_msl = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_custcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_hscode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_warning = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.cn_certState = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_imagepath = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_fulltype = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_aliases = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.mnu_Lines.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPage1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPage2)).BeginInit();
@@ -747,6 +748,7 @@
             this.cn_stage,
             this.cn_msl,
             this.cn_custcode,
+            this.cn_hscode,
             this.cn_warning,
             this.cn_certState,
             this.cn_imagepath,
@@ -764,189 +766,6 @@
             this.gv_List.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.gv_List_CellMouseDown);
             this.gv_List.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.gv_List_ColumnHeaderMouseClick);
             this.gv_List.SelectionChanged += new System.EventHandler(this.gv_List_SelectionChanged);
-            // 
-            // cn_id
-            // 
-            this.cn_id.DataPropertyName = "id";
-            this.cn_id.FillWeight = 40F;
-            this.cn_id.HeaderText = "Art. id";
-            this.cn_id.Name = "cn_id";
-            this.cn_id.ReadOnly = true;
-            this.cn_id.Width = 40;
-            // 
-            // cn_article
-            // 
-            this.cn_article.DataPropertyName = "article";
-            this.cn_article.FillWeight = 200F;
-            this.cn_article.HeaderText = "Article";
-            this.cn_article.Name = "cn_article";
-            this.cn_article.ReadOnly = true;
-            this.cn_article.Width = 200;
-            // 
-            // cn_secname
-            // 
-            this.cn_secname.DataPropertyName = "secname";
-            this.cn_secname.FillWeight = 200F;
-            this.cn_secname.HeaderText = "2nd name";
-            this.cn_secname.Name = "cn_secname";
-            this.cn_secname.ReadOnly = true;
-            this.cn_secname.Width = 200;
-            // 
-            // cn_description
-            // 
-            this.cn_description.DataPropertyName = "description";
-            this.cn_description.FillWeight = 200F;
-            this.cn_description.HeaderText = "Description";
-            this.cn_description.Name = "cn_description";
-            this.cn_description.ReadOnly = true;
-            this.cn_description.Width = 200;
-            // 
-            // cn_unit
-            // 
-            this.cn_unit.DataPropertyName = "unit";
-            this.cn_unit.FillWeight = 40F;
-            this.cn_unit.HeaderText = "Unit";
-            this.cn_unit.Name = "cn_unit";
-            this.cn_unit.ReadOnly = true;
-            this.cn_unit.Width = 40;
-            // 
-            // cn_comments
-            // 
-            this.cn_comments.DataPropertyName = "comments";
-            this.cn_comments.FillWeight = 150F;
-            this.cn_comments.HeaderText = "Comments";
-            this.cn_comments.Name = "cn_comments";
-            this.cn_comments.ReadOnly = true;
-            this.cn_comments.Width = 150;
-            // 
-            // cn_type
-            // 
-            this.cn_type.DataPropertyName = "type";
-            this.cn_type.HeaderText = "Type";
-            this.cn_type.Name = "cn_type";
-            this.cn_type.ReadOnly = true;
-            // 
-            // cn_weight
-            // 
-            this.cn_weight.DataPropertyName = "weight";
-            this.cn_weight.FillWeight = 50F;
-            this.cn_weight.HeaderText = "Weight";
-            this.cn_weight.Name = "cn_weight";
-            this.cn_weight.ReadOnly = true;
-            this.cn_weight.Width = 50;
-            // 
-            // cn_storagerules
-            // 
-            this.cn_storagerules.DataPropertyName = "storagerules";
-            this.cn_storagerules.HeaderText = "Storage rules";
-            this.cn_storagerules.Name = "cn_storagerules";
-            this.cn_storagerules.ReadOnly = true;
-            // 
-            // cn_stornorm
-            // 
-            this.cn_stornorm.DataPropertyName = "stornorm";
-            this.cn_stornorm.FillWeight = 50F;
-            this.cn_stornorm.HeaderText = "Stock ratio";
-            this.cn_stornorm.Name = "cn_stornorm";
-            this.cn_stornorm.ReadOnly = true;
-            this.cn_stornorm.Width = 50;
-            // 
-            // cn_reffirm
-            // 
-            this.cn_reffirm.DataPropertyName = "reffirm";
-            this.cn_reffirm.HeaderText = "Firm\'s reference";
-            this.cn_reffirm.Name = "cn_reffirm";
-            this.cn_reffirm.ReadOnly = true;
-            // 
-            // cn_department
-            // 
-            this.cn_department.DataPropertyName = "department";
-            this.cn_department.HeaderText = "Department";
-            this.cn_department.Name = "cn_department";
-            this.cn_department.ReadOnly = true;
-            // 
-            // cn_isactive
-            // 
-            this.cn_isactive.DataPropertyName = "isactive";
-            this.cn_isactive.HeaderText = "isactive";
-            this.cn_isactive.Name = "cn_isactive";
-            this.cn_isactive.ReadOnly = true;
-            this.cn_isactive.Visible = false;
-            // 
-            // cn_barg
-            // 
-            this.cn_barg.DataPropertyName = "barg";
-            this.cn_barg.HeaderText = "barg";
-            this.cn_barg.Name = "cn_barg";
-            this.cn_barg.ReadOnly = true;
-            this.cn_barg.Visible = false;
-            // 
-            // cn_stage
-            // 
-            this.cn_stage.DataPropertyName = "stage";
-            this.cn_stage.HeaderText = "Stage";
-            this.cn_stage.Name = "cn_stage";
-            this.cn_stage.ReadOnly = true;
-            // 
-            // cn_msl
-            // 
-            this.cn_msl.DataPropertyName = "msl";
-            this.cn_msl.FillWeight = 35F;
-            this.cn_msl.HeaderText = "MSL";
-            this.cn_msl.Name = "cn_msl";
-            this.cn_msl.ReadOnly = true;
-            this.cn_msl.Width = 35;
-            // 
-            // cn_custcode
-            // 
-            this.cn_custcode.DataPropertyName = "custcode";
-            this.cn_custcode.HeaderText = "Cust. code";
-            this.cn_custcode.Name = "cn_custcode";
-            this.cn_custcode.ReadOnly = true;
-            // 
-            // cn_warning
-            // 
-            this.cn_warning.DataPropertyName = "warning";
-            this.cn_warning.FalseValue = "0";
-            this.cn_warning.FillWeight = 40F;
-            this.cn_warning.HeaderText = "Warn.";
-            this.cn_warning.IndeterminateValue = "1";
-            this.cn_warning.Name = "cn_warning";
-            this.cn_warning.ReadOnly = true;
-            this.cn_warning.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.cn_warning.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.cn_warning.TrueValue = "-1";
-            this.cn_warning.Width = 40;
-            // 
-            // cn_certState
-            // 
-            this.cn_certState.DataPropertyName = "certState";
-            this.cn_certState.HeaderText = "CertState";
-            this.cn_certState.Name = "cn_certState";
-            this.cn_certState.ReadOnly = true;
-            // 
-            // cn_imagepath
-            // 
-            this.cn_imagepath.DataPropertyName = "imagepath";
-            this.cn_imagepath.FillWeight = 150F;
-            this.cn_imagepath.HeaderText = "Image path";
-            this.cn_imagepath.Name = "cn_imagepath";
-            this.cn_imagepath.ReadOnly = true;
-            this.cn_imagepath.Width = 150;
-            // 
-            // cn_fulltype
-            // 
-            this.cn_fulltype.DataPropertyName = "fulltype";
-            this.cn_fulltype.HeaderText = "Full type path";
-            this.cn_fulltype.Name = "cn_fulltype";
-            this.cn_fulltype.ReadOnly = true;
-            // 
-            // cn_aliases
-            // 
-            this.cn_aliases.DataPropertyName = "aliases";
-            this.cn_aliases.HeaderText = "Aliases";
-            this.cn_aliases.Name = "cn_aliases";
-            this.cn_aliases.ReadOnly = true;
             // 
             // bn_List
             // 
@@ -1250,6 +1069,196 @@
             this.btn_General.Values.Text = "General";
             this.btn_General.Click += new System.EventHandler(this.btn_General_Click);
             // 
+            // cn_id
+            // 
+            this.cn_id.DataPropertyName = "id";
+            this.cn_id.FillWeight = 40F;
+            this.cn_id.HeaderText = "Art. id";
+            this.cn_id.Name = "cn_id";
+            this.cn_id.ReadOnly = true;
+            this.cn_id.Width = 40;
+            // 
+            // cn_article
+            // 
+            this.cn_article.DataPropertyName = "article";
+            this.cn_article.FillWeight = 200F;
+            this.cn_article.HeaderText = "Article";
+            this.cn_article.Name = "cn_article";
+            this.cn_article.ReadOnly = true;
+            this.cn_article.Width = 200;
+            // 
+            // cn_secname
+            // 
+            this.cn_secname.DataPropertyName = "secname";
+            this.cn_secname.FillWeight = 200F;
+            this.cn_secname.HeaderText = "2nd name";
+            this.cn_secname.Name = "cn_secname";
+            this.cn_secname.ReadOnly = true;
+            this.cn_secname.Width = 200;
+            // 
+            // cn_description
+            // 
+            this.cn_description.DataPropertyName = "description";
+            this.cn_description.FillWeight = 200F;
+            this.cn_description.HeaderText = "Description";
+            this.cn_description.Name = "cn_description";
+            this.cn_description.ReadOnly = true;
+            this.cn_description.Width = 200;
+            // 
+            // cn_unit
+            // 
+            this.cn_unit.DataPropertyName = "unit";
+            this.cn_unit.FillWeight = 40F;
+            this.cn_unit.HeaderText = "Unit";
+            this.cn_unit.Name = "cn_unit";
+            this.cn_unit.ReadOnly = true;
+            this.cn_unit.Width = 40;
+            // 
+            // cn_comments
+            // 
+            this.cn_comments.DataPropertyName = "comments";
+            this.cn_comments.FillWeight = 150F;
+            this.cn_comments.HeaderText = "Comments";
+            this.cn_comments.Name = "cn_comments";
+            this.cn_comments.ReadOnly = true;
+            this.cn_comments.Width = 150;
+            // 
+            // cn_type
+            // 
+            this.cn_type.DataPropertyName = "type";
+            this.cn_type.HeaderText = "Type";
+            this.cn_type.Name = "cn_type";
+            this.cn_type.ReadOnly = true;
+            // 
+            // cn_weight
+            // 
+            this.cn_weight.DataPropertyName = "weight";
+            this.cn_weight.FillWeight = 50F;
+            this.cn_weight.HeaderText = "Weight";
+            this.cn_weight.Name = "cn_weight";
+            this.cn_weight.ReadOnly = true;
+            this.cn_weight.Width = 50;
+            // 
+            // cn_storagerules
+            // 
+            this.cn_storagerules.DataPropertyName = "storagerules";
+            this.cn_storagerules.HeaderText = "Storage rules";
+            this.cn_storagerules.Name = "cn_storagerules";
+            this.cn_storagerules.ReadOnly = true;
+            // 
+            // cn_stornorm
+            // 
+            this.cn_stornorm.DataPropertyName = "stornorm";
+            this.cn_stornorm.FillWeight = 50F;
+            this.cn_stornorm.HeaderText = "Stock ratio";
+            this.cn_stornorm.Name = "cn_stornorm";
+            this.cn_stornorm.ReadOnly = true;
+            this.cn_stornorm.Width = 50;
+            // 
+            // cn_reffirm
+            // 
+            this.cn_reffirm.DataPropertyName = "reffirm";
+            this.cn_reffirm.HeaderText = "Firm\'s reference";
+            this.cn_reffirm.Name = "cn_reffirm";
+            this.cn_reffirm.ReadOnly = true;
+            // 
+            // cn_department
+            // 
+            this.cn_department.DataPropertyName = "department";
+            this.cn_department.HeaderText = "Department";
+            this.cn_department.Name = "cn_department";
+            this.cn_department.ReadOnly = true;
+            // 
+            // cn_isactive
+            // 
+            this.cn_isactive.DataPropertyName = "isactive";
+            this.cn_isactive.HeaderText = "isactive";
+            this.cn_isactive.Name = "cn_isactive";
+            this.cn_isactive.ReadOnly = true;
+            this.cn_isactive.Visible = false;
+            // 
+            // cn_barg
+            // 
+            this.cn_barg.DataPropertyName = "barg";
+            this.cn_barg.HeaderText = "barg";
+            this.cn_barg.Name = "cn_barg";
+            this.cn_barg.ReadOnly = true;
+            this.cn_barg.Visible = false;
+            // 
+            // cn_stage
+            // 
+            this.cn_stage.DataPropertyName = "stage";
+            this.cn_stage.HeaderText = "Stage";
+            this.cn_stage.Name = "cn_stage";
+            this.cn_stage.ReadOnly = true;
+            // 
+            // cn_msl
+            // 
+            this.cn_msl.DataPropertyName = "msl";
+            this.cn_msl.FillWeight = 35F;
+            this.cn_msl.HeaderText = "MSL";
+            this.cn_msl.Name = "cn_msl";
+            this.cn_msl.ReadOnly = true;
+            this.cn_msl.Width = 35;
+            // 
+            // cn_custcode
+            // 
+            this.cn_custcode.DataPropertyName = "custcode";
+            this.cn_custcode.HeaderText = "Cust. code";
+            this.cn_custcode.Name = "cn_custcode";
+            this.cn_custcode.ReadOnly = true;
+            // 
+            // cn_hscode
+            // 
+            this.cn_hscode.DataPropertyName = "hscode";
+            this.cn_hscode.HeaderText = "HS code";
+            this.cn_hscode.Name = "cn_hscode";
+            this.cn_hscode.ReadOnly = true;
+            // 
+            // cn_warning
+            // 
+            this.cn_warning.DataPropertyName = "warning";
+            this.cn_warning.FalseValue = "0";
+            this.cn_warning.FillWeight = 40F;
+            this.cn_warning.HeaderText = "Warn.";
+            this.cn_warning.IndeterminateValue = "1";
+            this.cn_warning.Name = "cn_warning";
+            this.cn_warning.ReadOnly = true;
+            this.cn_warning.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.cn_warning.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.cn_warning.TrueValue = "-1";
+            this.cn_warning.Width = 40;
+            // 
+            // cn_certState
+            // 
+            this.cn_certState.DataPropertyName = "certState";
+            this.cn_certState.HeaderText = "CertState";
+            this.cn_certState.Name = "cn_certState";
+            this.cn_certState.ReadOnly = true;
+            // 
+            // cn_imagepath
+            // 
+            this.cn_imagepath.DataPropertyName = "imagepath";
+            this.cn_imagepath.FillWeight = 150F;
+            this.cn_imagepath.HeaderText = "Image path";
+            this.cn_imagepath.Name = "cn_imagepath";
+            this.cn_imagepath.ReadOnly = true;
+            this.cn_imagepath.Width = 150;
+            // 
+            // cn_fulltype
+            // 
+            this.cn_fulltype.DataPropertyName = "fulltype";
+            this.cn_fulltype.HeaderText = "Full type path";
+            this.cn_fulltype.Name = "cn_fulltype";
+            this.cn_fulltype.ReadOnly = true;
+            // 
+            // cn_aliases
+            // 
+            this.cn_aliases.DataPropertyName = "aliases";
+            this.cn_aliases.HeaderText = "Aliases";
+            this.cn_aliases.Name = "cn_aliases";
+            this.cn_aliases.ReadOnly = true;
+            // 
             // frm_ArticlesManagement
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1381,6 +1390,7 @@
         private Global_Classes.SyncBindingSource bs_List;
         private ComponentFactory.Krypton.Toolkit.KryptonButton btn_Analogs;
         private ComponentFactory.Krypton.Toolkit.KryptonButton btn_Certificates;
+        private System.Windows.Forms.ComboBox cmb_CertState;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_id;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_article;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_secname;
@@ -1398,11 +1408,11 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_stage;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_msl;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_custcode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_hscode;
         private System.Windows.Forms.DataGridViewCheckBoxColumn cn_warning;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_certState;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_imagepath;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_fulltype;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_aliases;
-        private System.Windows.Forms.ComboBox cmb_CertState;
     }
 }

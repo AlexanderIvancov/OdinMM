@@ -748,11 +748,37 @@ namespace Odin.Warehouse.StockIn
             //    SetCellsColor();
             //}
         }
+        private void NotifyMSLArticle(int artid, string article)
+        {
+            try
+            {
+                if (artid == 0) return;
 
+                string msl = Convert.ToString(Helper.GetOneRecord("SELECT msl FROM BAS_Articles WHERE id = " + artid));
+                if (!msl.Trim().Equals("V", StringComparison.OrdinalIgnoreCase)) return;
+
+                string emailaddresses = DAL.EmailAddressesByType(26);   
+                if (string.IsNullOrEmpty(emailaddresses)) return;
+
+                string subject = "Article: " + article;
+                string body = "\r\nArticle: " + article
+                            + "\r\nArtId: " + artid
+                            + "\r\nMSL: V"
+                            + "\r\nPlaced to: " + cmb_Places1.txt_Place.Text
+                            + "\r\nSaved by: " + Environment.UserName
+                            + "\r\nDate: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+
+                MyHelper.SendMessage(emailaddresses, subject, body);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("NotifyMSLArticle failed: " + ex.Message);
+            }
+        }
         private void btn_OK_Click(object sender, EventArgs e)
         {
             int _res = 0;
-           
+            var mslNotified = new HashSet<int>();
             if (chk_PrintLabels.CheckState == CheckState.Checked)
             {
                 frm_Print frm = new frm_Print();
@@ -779,9 +805,14 @@ namespace Odin.Warehouse.StockIn
                                                         row.Cells["cn_comments"].Value.ToString(),
                                                         row.Cells["cn_idatacode"].Value.ToString(),
                                                         row.Cells["cn_manufbatch"].Value.ToString());
-                            if (_res != 0
-                                && NoExpDate == -1)
-                                SIBll.SetNoExpDate(_res, -1);
+
+                            if (_res != 0 && NoExpDate == -1) SIBll.SetNoExpDate(_res, -1);
+
+                            if (_res != 0)
+                            {
+                                int _artidRow = Convert.ToInt32(row.Cells["cn_iartid"].Value);
+                                if (mslNotified.Add(_artidRow)) NotifyMSLArticle(_artidRow, Convert.ToString(row.Cells["cn_iarticle"].Value));
+                            }
 
                             var sqlparamsfields = new List<SqlParameter>()
                             {
@@ -828,9 +859,13 @@ namespace Odin.Warehouse.StockIn
                                                     row.Cells["cn_comments"].Value.ToString(),
                                                     row.Cells["cn_idatacode"].Value.ToString(),
                                                     row.Cells["cn_manufbatch"].Value.ToString());
-                        if (_res != 0
-                                && NoExpDate == -1)
-                            SIBll.SetNoExpDate(_res, -1);
+                        if (_res != 0 && NoExpDate == -1) SIBll.SetNoExpDate(_res, -1);
+                        if (_res != 0)
+                        {
+                            int _artidRow = Convert.ToInt32(row.Cells["cn_iartid"].Value);
+                            if (mslNotified.Add(_artidRow)) NotifyMSLArticle(_artidRow, Convert.ToString(row.Cells["cn_iarticle"].Value));
+                        }
+
                     }
 
                     catch { }

@@ -261,6 +261,7 @@
             this.kryptonPalette1 = new ComponentFactory.Krypton.Toolkit.KryptonPalette(this.components);
             this.pn_Main = new WeifenLuo.WinFormsUI.Docking.DockPanel();
             this.mdiClientController1 = new Panels.MdiClientController();
+            this.btn_MSDBaking = new ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupButton();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonRibbon1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -290,7 +291,8 @@
             this.tab_DataCollection,
             this.tab_ReadOnly,
             this.tab_Settings});
-            this.kryptonRibbon1.SelectedTab = this.tab_DataCollection;
+            this.kryptonRibbon1.SelectedContext = null;
+            this.kryptonRibbon1.SelectedTab = this.tab_Stock;
             this.kryptonRibbon1.Size = new System.Drawing.Size(1660, 115);
             this.kryptonRibbon1.TabIndex = 0;
             // 
@@ -1160,7 +1162,8 @@
             // 
             this.kryptonRibbonGroupTriple13.Items.AddRange(new ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupItem[] {
             this.btn_Movement,
-            this.btn_MoveByScan});
+            this.btn_MoveByScan,
+            this.btn_MSDBaking});
             // 
             // btn_Movement
             // 
@@ -1628,7 +1631,8 @@
             // kryptonRibbonGroupTriple40
             // 
             this.kryptonRibbonGroupTriple40.Items.AddRange(new ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupItem[] {
-            this.btn_PCBLabels});
+            this.btn_PCBLabels,
+            this.btn_MSDBaking});
             // 
             // btn_PCBLabels
             // 
@@ -1891,6 +1895,14 @@
             this.mdiClientController1.BackColor = System.Drawing.Color.WhiteSmoke;
             this.mdiClientController1.ParentForm = this;
             // 
+            // btn_MSDBaking
+            // 
+            this.btn_MSDBaking.ImageLarge = global::Odin.Global_Resourses.Clock;
+            this.btn_MSDBaking.ImageSmall = global::Odin.Global_Resourses.Clock;
+            this.btn_MSDBaking.TextLine1 = "MSD";
+            this.btn_MSDBaking.TextLine2 = "Baking";
+            this.btn_MSDBaking.Click += new System.EventHandler(this.btn_MSDBaking_Click);
+            // 
             // Main
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2150,5 +2162,6 @@
         private ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupButton btn_Repair;
         private ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupButton btn_Repaircard;
         private ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupButton kryptonRibbonGroupButton14;
+        private ComponentFactory.Krypton.Ribbon.KryptonRibbonGroupButton btn_MSDBaking;
     }
 }

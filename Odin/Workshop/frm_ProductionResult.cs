@@ -81,6 +81,13 @@ namespace Odin.Workshop
 
         int _PrevId = 0;
 
+        public int igvRwId { get; set; }
+        public int OldigvRwId { get; set; }
+        private int _suppressReworkSync;   
+        private bool IsReworkSyncSuppressed { get { return _suppressReworkSync > 0; } }
+
+        private void EnterReworkSyncSuppress() { Interlocked.Increment(ref _suppressReworkSync); }
+        private void ExitReworkSyncSuppress() { Interlocked.Decrement(ref _suppressReworkSync); }
         public int RwCardState
         {
             get { return rb_Active.Checked == true ? -1 : (rb_Closed.Checked == true ? 0 : 99); }
@@ -89,6 +96,36 @@ namespace Odin.Workshop
         #endregion
 
         #region Methods
+
+        private bool CheckOldRowReworkCard()
+        {
+            try
+            {
+                if (gv_ReworkCards.CurrentRow == null || gv_ReworkCards.CurrentRow.Index < 0)
+                {
+                    igvRwId = 0;
+                }
+                else
+                {
+                    var cellValue = gv_ReworkCards.CurrentRow.Cells["cn_rwid"].Value;
+                    igvRwId = (cellValue != null && cellValue != DBNull.Value) ? Convert.ToInt32(cellValue) : 0;
+                }
+            }
+            catch
+            {
+                igvRwId = 0;
+            }
+
+            if (OldigvRwId == igvRwId)
+            {
+                return true;
+            }
+            else
+            {
+                OldigvRwId = igvRwId;
+                return false;
+            }
+        }
 
         public void ClearFilter()
         {
@@ -1041,23 +1078,41 @@ namespace Odin.Workshop
 
             gv_ReworkCards.ThreadSafeCall(delegate
             {
-                gv_ReworkCards.AutoGenerateColumns = false;
-                bs_ReworkCards.DataSource = data;
-                gv_ReworkCards.DataSource = bs_ReworkCards;
+                EnterReworkSyncSuppress();
+                try
+                {
+                    gv_ReworkCards.AutoGenerateColumns = false;
+                    bs_ReworkCards.DataSource = data;          
+                    gv_ReworkCards.DataSource = bs_ReworkCards;
 
-                SetCellsColorReworkCards();
+                    RestoreReworkCardSelection();             
+                    SetCellsColorReworkCards();
+                }
+                finally { ExitReworkSyncSuppress(); }
+
+                SyncReworkCardDetsAndMaterials();              
             });
 
-
-            bn_ReworkCards.ThreadSafeCall(delegate
-            {
-                bn_ReworkCards.BindingSource = bs_ReworkCards;
-            });
-
-
-
+            bn_ReworkCards.ThreadSafeCall(delegate { bn_ReworkCards.BindingSource = bs_ReworkCards; });
         }
 
+        private void RestoreReworkCardSelection()
+        {
+            int id = OldigvRwId > 0 ? OldigvRwId : igvRwId;
+            if (id <= 0) return;
+
+            foreach (DataGridViewRow r in gv_ReworkCards.Rows)
+            {
+                var v = r.Cells["cn_rwid"].Value;
+                if (v != null && v != DBNull.Value && Convert.ToInt32(v) == id)
+                {
+                    gv_ReworkCards.CurrentCell = r.Cells["cn_rwid"]; 
+                    igvRwId = id; OldigvRwId = id;
+                    return;
+                }
+            }
+            OldigvRwId = -1;   
+        }
         public void ShowReworkCardDets(int headid)
         {
             var data = Processing_BLL.getProductionReworkCardDets(headid, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
@@ -1086,14 +1141,23 @@ namespace Odin.Workshop
         public void bw_MaterialList(object sender, DoWorkEventArgs e)
         {
             DataTable datam;
-            if (dn_Pages.SelectedPage == pg_ReworkCards)
-                datam = Processing_BLL.getProductionMaterialsRC(cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
-                                            cmb_Types1.TypeId, RwCardState, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
-                                            txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
-            else
-                datam = Processing_BLL.getProductionMaterials(cmb_Launches1.LaunchId, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
-                                            cmb_Types1.TypeId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
-                                            txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
+            try
+            {
+                if (dn_Pages.SelectedPage == pg_ReworkCards)
+                    datam = Processing_BLL.getProductionMaterialsRC(igvRwId);
+                else
+                    datam = Processing_BLL.getProductionMaterials(cmb_Launches1.LaunchId, cmb_Batches1.BatchId, cmb_SalesOrdersWithLines1.SalesOrderLineId, cmb_Articles1.ArticleId,
+                                                cmb_Types1.TypeId, cmb_Worker.SelectedValue, txt_DateFrom.Value == null ? "" : txt_DateFrom.Value.ToString().Trim(),
+                                                txt_DateTill.Value == null ? "" : txt_DateTill.Value.ToString().Trim());
+            }
+            catch
+            {
+                datam = null;
+            }
+
+            if (datam == null)
+                datam = new DataTable();
+
             gv_Materials.ThreadSafeCall(delegate
             {
                 gv_Materials.AutoGenerateColumns = false;
@@ -1193,35 +1257,53 @@ namespace Odin.Workshop
 
                 gv_Machines.ThreadSafeCall(delegate { SetCellsColorMachine(); });
             }
-            else 
+            else // Rework cards
             {
-                DataGridViewColumn oldColumn = gv_ReworkCards.SortedColumn;
-                var dir = Helper.SaveDirection(gv_ReworkCards);
+                EnterReworkSyncSuppress();                   
+                try
+                {
+                    OldigvRwId = -1;
+                    DataGridViewColumn oldColumn = gv_ReworkCards.SortedColumn;
+                    var dir = Helper.SaveDirection(gv_ReworkCards);
 
-                bwStart(bw_ListReworkCards);
+                    bwStartSync(bw_ListReworkCards);         
 
-                Helper.RestoreDirection(gv_ReworkCards, oldColumn, dir);
+                    Helper.RestoreDirection(gv_ReworkCards, oldColumn, dir); 
+                    SetCellsColorReworkCards();
+                }
+                finally { ExitReworkSyncSuppress(); }
 
-                gv_ReworkCards.ThreadSafeCall(delegate { SetCellsColorReworkCards(); });
+                SyncReworkCardDetsAndMaterials();       
             }
 
 
+            if (dn_Pages.SelectedPage != pg_ReworkCards)
+            {
+                DataGridViewColumn oldColumnm = gv_Materials.SortedColumn;
+                var dirm = Helper.SaveDirection(gv_Materials);
 
-            DataGridViewColumn oldColumnm = gv_Materials.SortedColumn;
-            var dirm = Helper.SaveDirection(gv_Materials);
+                bwStart(bw_MaterialList);
 
-            bwStart(bw_MaterialList);
+                Helper.RestoreDirection(gv_Materials, oldColumnm, dirm);
 
-            Helper.RestoreDirection(gv_Materials, oldColumnm, dirm);
-
-            gv_Materials.ThreadSafeCall(delegate { SetCellsColorMaterial(); });
+                gv_Materials.ThreadSafeCall(delegate { SetCellsColorMaterial(); });
+            }
         }
 
         private void gv_List_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             SetCellsColor();
         }
-
+        private void bwStartSync(DoWorkEventHandler handler)
+        {
+            using (var bw = new BackgroundWorker())
+            {
+                bw.DoWork += handler;
+                bw.RunWorkerAsync();
+                var mre = new ManualResetEvent(false);
+                bw.RunWorkerCompleted += (s, a) => mre.Set();
+            }
+        }
 
         #endregion
 
@@ -1540,7 +1622,35 @@ namespace Odin.Workshop
             FillLabels();
         }
 
-       
+        public void LoadMaterialsForReworkCard()
+        {
+            DataTable datam = null;
+
+            try
+            {
+                if (igvRwId > 0)
+                    datam = Processing_BLL.getProductionMaterialsRC(igvRwId);
+            }
+            catch
+            {
+                datam = null;
+            }
+
+            if (datam == null)
+                datam = new DataTable();
+
+            gv_Materials.ThreadSafeCall(delegate
+            {
+                gv_Materials.AutoGenerateColumns = false;
+                bs_Materials.DataSource = datam;       // только в UI-потоке
+                gv_Materials.DataSource = bs_Materials;
+            });
+
+            bn_Materials.ThreadSafeCall(delegate
+            {
+                bn_Materials.BindingSource = bs_Materials;
+            });
+        }
         private void gv_Repairs_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             SetCellsColorRepairs();
@@ -1548,20 +1658,21 @@ namespace Odin.Workshop
 
         private void gv_ReworkCards_SelectionChanged(object sender, EventArgs e)
         {
+            if (IsReworkSyncSuppressed) return;
+            if (gv_ReworkCards.CurrentRow == null || CheckOldRowReworkCard()) return;
 
-            int _id = 0;
+            SyncReworkCardDetsAndMaterials();
+        }
 
-            try { _id = Convert.ToInt32(gv_ReworkCards.CurrentRow.Cells["cn_rwid"].Value); }
-            catch { }
-
-            DataGridViewColumn oldColumn = gv_ReworkCardDets.SortedColumn;
-            var dir = Helper.SaveDirection(gv_ReworkCardDets);
-
-            ShowReworkCardDets(_id);
-
-            Helper.RestoreDirection(gv_ReworkCardDets, oldColumn, dir);
-
-            gv_ReworkCardDets.ThreadSafeCall(delegate { SetCellsColorReworkCardsDets(); });
+        private void SyncReworkCardDetsAndMaterials()
+        {
+            EnterReworkSyncSuppress();
+            try
+            {
+                ShowReworkCardDets(igvRwId);   
+                LoadMaterialsForReworkCard(); 
+            }
+            finally { ExitReworkSyncSuppress(); }
         }
     }
 }

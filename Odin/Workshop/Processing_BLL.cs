@@ -681,20 +681,13 @@ namespace Odin.Workshop
             return Helper.QuerySP(query, sqlparams.ToArray());
         }
 
-        public static DataTable getProductionMaterialsRC(int _batchid, int _conforderid, int _artid,
-                                            int _typeid, int _stateid, string _datefrom, string _datetill)
+        public static DataTable getProductionMaterialsRC(int _rcid)
         {
             string query = "sp_SelectProductionMaterialsRC";
 
             var sqlparams = new List<SqlParameter>
             {
-                new SqlParameter("@batchid",SqlDbType.Int){Value = _batchid },
-                new SqlParameter("@conforderid",SqlDbType.Int){Value = _conforderid },
-                new SqlParameter("@artid",SqlDbType.Int){Value = _artid },
-                new SqlParameter("@typeid",SqlDbType.Int){Value = _typeid },
-                new SqlParameter("@stateid",SqlDbType.Int){Value = _stateid },
-                new SqlParameter("@datefrom",SqlDbType.NVarChar){Value = _datefrom },
-                new SqlParameter("@datetill",SqlDbType.NVarChar){Value = _datetill }
+                new SqlParameter("@rcid",SqlDbType.Int){Value = _rcid },
             };
 
             return Helper.QuerySP(query, sqlparams.ToArray());

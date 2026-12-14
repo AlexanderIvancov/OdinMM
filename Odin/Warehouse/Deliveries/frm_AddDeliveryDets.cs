@@ -239,7 +239,6 @@ namespace Odin.Warehouse.Deliveries
             if (e.RowIndex < 0)
                 return;
 
-            //I supposed your button column is at index 0
             if (e.ColumnIndex == 8)
             {
                 e.Paint(e.CellBounds, DataGridViewPaintParts.All);
@@ -278,7 +277,8 @@ namespace Odin.Warehouse.Deliveries
         private void cmb_Articles1_ArticleChanged(object sender)
         {
             UnitId = cmb_Articles1.UnitId;
-            CustCodeId = cmb_Articles1.CustCodeId;
+           // [GetArticleTNVEDId]
+            CustCodeId = DLBll.GetArticleTNVEDId(cmb_Articles1.ArticleId, DateTime.Today);
             AvailableQty = ShowAvailQty(ArticleId);
 
             if (ArticleId == 0)
