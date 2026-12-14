@@ -1874,6 +1874,11 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
     <Compile Include="Purchase\ctl_AddFromNeeds.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -4574,6 +4579,10 @@
     <EmbeddedResource Include="Warehouse\Reports\frm_TurnoverReports.resx">
       <DependentUpon>frm_TurnoverReports.cs</DependentUpon>
     </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
     <None Include="Resourses\Freezed_stats.png" />
     <Content Include="Resourses\action_log.png" />
     <Content Include="Resourses\Cat48x48.png" />
@@ -5241,15 +5250,6 @@
     </None>
     <None Include="Odin_TemporaryKey.pfx" />
     <None Include="Properties\app.manifest" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
     <None Include="Sales\DataSets\SalesPrint_DataSet.xsc">
       <DependentUpon>SalesPrint_DataSet.xsd</DependentUpon>
     </None>
