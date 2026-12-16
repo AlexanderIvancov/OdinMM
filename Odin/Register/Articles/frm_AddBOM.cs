@@ -258,7 +258,7 @@ namespace Odin.Register.Articles
             }
             catch { }
 
-            PositionsBOT = _tmpposition;
+            PositionsTOP = _tmpposition;
         }
 
         private void buttonSpecAny5_Click(object sender, EventArgs e)
@@ -313,6 +313,11 @@ namespace Odin.Register.Articles
 
             Positions = _tmpposition;
         }
+        private void buttonSpecAny10_Click(object sender, EventArgs e)
+        {
+            txt_Positions.Text = string.Empty;
+        }
+
         private string formatPosition(string pos)
         {
             string res = "";

@@ -320,6 +320,8 @@
             this.buttonSpecAny8.ToolTipStyle = ComponentFactory.Krypton.Toolkit.LabelStyle.ToolTip;
             this.buttonSpecAny8.Type = ComponentFactory.Krypton.Toolkit.PaletteButtonSpecStyle.Generic;
             this.buttonSpecAny8.UniqueName = "8C354531EA6F4A93229FE463337B7B28";
+            this.buttonSpecAny8.Click += new System.EventHandler(this.buttonSpecAny8_Click);
+
             // 
             // buttonSpecAny9
             // 
@@ -328,6 +330,8 @@
             this.buttonSpecAny9.ToolTipStyle = ComponentFactory.Krypton.Toolkit.LabelStyle.ToolTip;
             this.buttonSpecAny9.Type = ComponentFactory.Krypton.Toolkit.PaletteButtonSpecStyle.Generic;
             this.buttonSpecAny9.UniqueName = "2EE667DBAB64498077A25E1C6306FE4D";
+            this.buttonSpecAny9.Click += new System.EventHandler(this.buttonSpecAny9_Click);
+
             // 
             // buttonSpecAny10
             // 
@@ -336,6 +340,8 @@
             this.buttonSpecAny10.ToolTipStyle = ComponentFactory.Krypton.Toolkit.LabelStyle.ToolTip;
             this.buttonSpecAny10.Type = ComponentFactory.Krypton.Toolkit.PaletteButtonSpecStyle.Close;
             this.buttonSpecAny10.UniqueName = "4687129580114F1960B04C89E02869BE";
+            this.buttonSpecAny10.Click += new System.EventHandler(this.buttonSpecAny10_Click);
+
             // 
             // kryptonLabel11
             // 
