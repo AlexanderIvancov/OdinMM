@@ -432,9 +432,9 @@ namespace Odin.Register.Articles
             frm.SpoilPerc = Convert.ToDouble(gv_List.CurrentRow.Cells["cn_spoilperc"].Value ?? 0);
             frm.Using = Convert.ToInt32(gv_List.CurrentRow.Cells["cn_using"].Value);
             frm.StageId = Convert.ToInt32(gv_List.CurrentRow.Cells["cn_stageid"].Value);
-            frm.PositionsTOP = gv_List.CurrentRow.Cells["cn_positions"].Value.ToString();
+            frm.PositionsTOP = gv_List.CurrentRow.Cells["cn_positionsTOP"].Value.ToString();
             frm.PositionsBOT = gv_List.CurrentRow.Cells["cn_positionsBOT"].Value.ToString();
-            frm.Positions = gv_List.CurrentRow.Cells["cn_positionsTOP"].Value.ToString();
+            frm.Positions = gv_List.CurrentRow.Cells["cn_positions"].Value.ToString();
             frm.Revision = (Revision == null || Revision == DBNull.Value) ? 0 : Convert.ToInt32(Revision);
 
             DialogResult result = frm.ShowDialog();

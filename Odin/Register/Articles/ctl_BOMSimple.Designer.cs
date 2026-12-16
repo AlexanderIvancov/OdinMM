@@ -952,7 +952,7 @@
             // cn_positions
             // 
             this.cn_positions.DataPropertyName = "positions";
-            this.cn_positions.HeaderText = "Positions TOP";
+            this.cn_positions.HeaderText = "Positions";
             this.cn_positions.Name = "cn_positions";
             // 
             // cn_positionsBOT
@@ -964,7 +964,7 @@
             // cn_positionsTOP
             // 
             this.cn_positionsTOP.DataPropertyName = "positionsTOP";
-            this.cn_positionsTOP.HeaderText = "Positions";
+            this.cn_positionsTOP.HeaderText = "Positions TOP";
             this.cn_positionsTOP.Name = "cn_positionsTOP";
             // 
             // cn_type
