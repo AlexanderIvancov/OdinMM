@@ -117,6 +117,7 @@
             this.cn_isactive = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_positions = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_positionsBOT = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_positionsTOP = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_type = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_typechange = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cn_valanalog = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -487,6 +488,7 @@
             this.cn_isactive,
             this.cn_positions,
             this.cn_positionsBOT,
+            this.cn_positionsTOP,
             this.cn_type,
             this.cn_typechange,
             this.cn_valanalog,
@@ -959,6 +961,12 @@
             this.cn_positionsBOT.HeaderText = "Positions BOT";
             this.cn_positionsBOT.Name = "cn_positionsBOT";
             // 
+            // cn_positionsTOP
+            // 
+            this.cn_positionsTOP.DataPropertyName = "positionsTOP";
+            this.cn_positionsTOP.HeaderText = "Positions";
+            this.cn_positionsTOP.Name = "cn_positionsTOP";
+            // 
             // cn_type
             // 
             this.cn_type.DataPropertyName = "type";
@@ -1098,6 +1106,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_isactive;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_positions;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_positionsBOT;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_positionsTOP;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_type;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_typechange;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_valanalog;

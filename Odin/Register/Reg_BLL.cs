@@ -447,7 +447,7 @@ namespace Odin.Register
             return Helper.QueryDT("select * from BAS_Nomenclatures where IdCse = " + IdCse);
         }
 
-        public int AddBOMLine(int IdCSE, int IdCST, int LineNumber, decimal Quantity, int Using, string Comments, double SpoilConst, double SpoilNorm, int StageID, string PositionsTOP, string PositionsBOT, int Revision)
+        public int AddBOMLine(int IdCSE, int IdCST, int LineNumber, decimal Quantity, int Using, string Comments, double SpoilConst, double SpoilNorm, int StageID, string PositionsTOP, string PositionsBOT, string Positions, int Revision)
         {
             try
             {
@@ -465,6 +465,7 @@ namespace Odin.Register
                                         new SqlParameter("@StageID", SqlDbType.Int) {Value = StageID},
                                         new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = PositionsTOP},
                                         new SqlParameter("@PositionsBOT", SqlDbType.NVarChar) {Value = PositionsBOT},
+                                        new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = Positions},
                                         new SqlParameter("@Revision", SqlDbType.Int) {Value = Revision},
                                         new SqlParameter("@InsertedID", SqlDbType.BigInt) {Direction = ParameterDirection.Output}
                                     };
@@ -477,7 +478,7 @@ namespace Odin.Register
             }
         }
 
-        public void EditBOMLine(int Id, int IdCST, int LineNumber, decimal Quantity, int Using, string Comments, double SpoilConst, double SpoilNorm, int StageID, string PositionsTOP, string PositionsBOT, int Revision)
+        public void EditBOMLine(int Id, int IdCST, int LineNumber, decimal Quantity, int Using, string Comments, double SpoilConst, double SpoilNorm, int StageID, string PositionsTOP, string PositionsBOT, string Positions, int Revision)
         {
             var sqlparams = new List<SqlParameter>
                                     {
@@ -492,6 +493,7 @@ namespace Odin.Register
                                         new SqlParameter("@StageID", SqlDbType.Int) {Value = StageID},
                                         new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = PositionsTOP},
                                         new SqlParameter("@PositionsBOT", SqlDbType.NVarChar) {Value = PositionsBOT},
+                                        new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = Positions},
                                         new SqlParameter("@Revision", SqlDbType.Int) {Value = Revision}
                                     };
             Helper.ExecuteSP("sp_EditBOMLine", sqlparams.ToArray());

@@ -109,6 +109,11 @@ namespace Odin.Register.Articles
             get { return txt_PositionsBOT.Text; }
             set { txt_PositionsBOT.Text = value; }
         }
+        public string Positions
+        {
+            get { return txt_Positions.Text; }
+            set { txt_Positions.Text = value; }
+        }
 
         public double SpoilConst
         {
@@ -285,6 +290,29 @@ namespace Odin.Register.Articles
             PositionsBOT = _tmpposition;
         }
 
+        private void buttonSpecAny9_Click(object sender, EventArgs e)
+        {
+            string _tmpposition = Positions;
+            try
+            {
+                _tmpposition = Helper.GetOneRecord("select dbo.fn_FormatPositionsString('" + _tmpposition + "')").ToString();
+            }
+            catch { }
+
+            Positions = _tmpposition;
+        }
+
+        private void buttonSpecAny8_Click(object sender, EventArgs e)
+        {
+            string _tmpposition = Positions;
+            try
+            {
+                _tmpposition = formatPosition(_tmpposition);
+            }
+            catch { }
+
+            Positions = _tmpposition;
+        }
         private string formatPosition(string pos)
         {
             string res = "";

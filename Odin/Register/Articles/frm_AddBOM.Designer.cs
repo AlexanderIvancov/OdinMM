@@ -47,6 +47,11 @@
             this.txt_Qty = new Owf.Controls.NumericTetxBox();
             this.txt_Num = new Owf.Controls.NumericTetxBox();
             this.kryptonPanel1 = new ComponentFactory.Krypton.Toolkit.KryptonPanel();
+            this.kryptonLabel11 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
+            this.txt_PositionsBOT = new ComponentFactory.Krypton.Toolkit.KryptonTextBox();
+            this.buttonSpecAny7 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
+            this.buttonSpecAny6 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
+            this.buttonSpecAny5 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
             this.kryptonLabel10 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.txt_PositionsTOP = new ComponentFactory.Krypton.Toolkit.KryptonTextBox();
             this.buttonSpecAny4 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
@@ -57,11 +62,11 @@
             this.cmb_Common1 = new Odin.CMB_Components.Common.cmb_Common();
             this.kryptonLabel1 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.kryptonLabel2 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
-            this.kryptonLabel11 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
-            this.txt_PositionsBOT = new ComponentFactory.Krypton.Toolkit.KryptonTextBox();
-            this.buttonSpecAny5 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
-            this.buttonSpecAny6 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
-            this.buttonSpecAny7 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
+            this.kryptonLabel12 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
+            this.txt_Positions = new ComponentFactory.Krypton.Toolkit.KryptonTextBox();
+            this.buttonSpecAny8 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
+            this.buttonSpecAny9 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
+            this.buttonSpecAny10 = new ComponentFactory.Krypton.Toolkit.ButtonSpecAny();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
             this.kryptonPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -256,6 +261,8 @@
             // 
             // kryptonPanel1
             // 
+            this.kryptonPanel1.Controls.Add(this.kryptonLabel12);
+            this.kryptonPanel1.Controls.Add(this.txt_Positions);
             this.kryptonPanel1.Controls.Add(this.kryptonLabel11);
             this.kryptonPanel1.Controls.Add(this.txt_PositionsBOT);
             this.kryptonPanel1.Controls.Add(this.chk_Revision);
@@ -281,8 +288,47 @@
             this.kryptonPanel1.Location = new System.Drawing.Point(0, 0);
             this.kryptonPanel1.Name = "kryptonPanel1";
             this.kryptonPanel1.PanelBackStyle = ComponentFactory.Krypton.Toolkit.PaletteBackStyle.ControlRibbon;
-            this.kryptonPanel1.Size = new System.Drawing.Size(435, 430);
+            this.kryptonPanel1.Size = new System.Drawing.Size(435, 513);
             this.kryptonPanel1.TabIndex = 22;
+            // 
+            // kryptonLabel11
+            // 
+            this.kryptonLabel11.Location = new System.Drawing.Point(13, 337);
+            this.kryptonLabel11.Name = "kryptonLabel11";
+            this.kryptonLabel11.Size = new System.Drawing.Size(89, 20);
+            this.kryptonLabel11.TabIndex = 47;
+            this.kryptonLabel11.Values.Text = "Positions BOT:";
+            // 
+            // txt_PositionsBOT
+            // 
+            this.txt_PositionsBOT.ButtonSpecs.AddRange(new ComponentFactory.Krypton.Toolkit.ButtonSpecAny[] {
+            this.buttonSpecAny7,
+            this.buttonSpecAny6,
+            this.buttonSpecAny5});
+            this.txt_PositionsBOT.Location = new System.Drawing.Point(108, 337);
+            this.txt_PositionsBOT.Multiline = true;
+            this.txt_PositionsBOT.Name = "txt_PositionsBOT";
+            this.txt_PositionsBOT.Size = new System.Drawing.Size(315, 75);
+            this.txt_PositionsBOT.TabIndex = 46;
+            // 
+            // buttonSpecAny7
+            // 
+            this.buttonSpecAny7.Image = global::Odin.Global_Resourses.ClipboardCut1;
+            this.buttonSpecAny7.UniqueName = "8C354531EA6F4A93229FE463337B7B28";
+            this.buttonSpecAny7.Click += new System.EventHandler(this.buttonSpecAny7_Click);
+            // 
+            // buttonSpecAny6
+            // 
+            this.buttonSpecAny6.Image = global::Odin.Global_Resourses.DrawingCanvasSmall1;
+            this.buttonSpecAny6.UniqueName = "2EE667DBAB64498077A25E1C6306FE4D";
+            this.buttonSpecAny6.Click += new System.EventHandler(this.buttonSpecAny6_Click);
+            // 
+            // buttonSpecAny5
+            // 
+            this.buttonSpecAny5.Image = global::Odin.Global_Resourses.bindingNavigatorDeleteItem_Image;
+            this.buttonSpecAny5.Type = ComponentFactory.Krypton.Toolkit.PaletteButtonSpecStyle.Close;
+            this.buttonSpecAny5.UniqueName = "4687129580114F1960B04C89E02869BE";
+            this.buttonSpecAny5.Click += new System.EventHandler(this.buttonSpecAny5_Click);
             // 
             // kryptonLabel10
             // 
@@ -370,44 +416,41 @@
             this.kryptonLabel2.TabIndex = 0;
             this.kryptonLabel2.Values.Text = "Number";
             // 
-            // kryptonLabel11
+            // kryptonLabel12
             // 
-            this.kryptonLabel11.Location = new System.Drawing.Point(13, 337);
-            this.kryptonLabel11.Name = "kryptonLabel11";
-            this.kryptonLabel11.Size = new System.Drawing.Size(89, 20);
-            this.kryptonLabel11.TabIndex = 47;
-            this.kryptonLabel11.Values.Text = "Positions BOT:";
+            this.kryptonLabel12.Location = new System.Drawing.Point(13, 426);
+            this.kryptonLabel12.Name = "kryptonLabel12";
+            this.kryptonLabel12.Size = new System.Drawing.Size(62, 20);
+            this.kryptonLabel12.TabIndex = 49;
+            this.kryptonLabel12.Values.Text = "Positions:";
             // 
-            // txt_PositionsBOT
+            // txt_Positions
             // 
-            this.txt_PositionsBOT.ButtonSpecs.AddRange(new ComponentFactory.Krypton.Toolkit.ButtonSpecAny[] {
-            this.buttonSpecAny7,
-            this.buttonSpecAny6,
-            this.buttonSpecAny5});
-            this.txt_PositionsBOT.Location = new System.Drawing.Point(108, 337);
-            this.txt_PositionsBOT.Multiline = true;
-            this.txt_PositionsBOT.Name = "txt_PositionsBOT";
-            this.txt_PositionsBOT.Size = new System.Drawing.Size(315, 75);
-            this.txt_PositionsBOT.TabIndex = 46;
+            this.txt_Positions.ButtonSpecs.AddRange(new ComponentFactory.Krypton.Toolkit.ButtonSpecAny[] {
+            this.buttonSpecAny8,
+            this.buttonSpecAny9,
+            this.buttonSpecAny10});
+            this.txt_Positions.Location = new System.Drawing.Point(108, 426);
+            this.txt_Positions.Multiline = true;
+            this.txt_Positions.Name = "txt_Positions";
+            this.txt_Positions.Size = new System.Drawing.Size(315, 75);
+            this.txt_Positions.TabIndex = 48;
             // 
-            // buttonSpecAny7
+            // buttonSpecAny8
             // 
-            this.buttonSpecAny7.Image = global::Odin.Global_Resourses.ClipboardCut1;
-            this.buttonSpecAny7.UniqueName = "8C354531EA6F4A93229FE463337B7B28";
-            this.buttonSpecAny7.Click += new System.EventHandler(this.buttonSpecAny7_Click);
+            this.buttonSpecAny8.Image = global::Odin.Global_Resourses.ClipboardCut1;
+            this.buttonSpecAny8.UniqueName = "8C354531EA6F4A93229FE463337B7B28";
             // 
-            // buttonSpecAny6
+            // buttonSpecAny9
             // 
-            this.buttonSpecAny6.Image = global::Odin.Global_Resourses.DrawingCanvasSmall1;
-            this.buttonSpecAny6.UniqueName = "2EE667DBAB64498077A25E1C6306FE4D";
-            this.buttonSpecAny6.Click += new System.EventHandler(this.buttonSpecAny6_Click);
+            this.buttonSpecAny9.Image = global::Odin.Global_Resourses.DrawingCanvasSmall1;
+            this.buttonSpecAny9.UniqueName = "2EE667DBAB64498077A25E1C6306FE4D";
             // 
-            // buttonSpecAny5
+            // buttonSpecAny10
             // 
-            this.buttonSpecAny5.Image = global::Odin.Global_Resourses.bindingNavigatorDeleteItem_Image;
-            this.buttonSpecAny5.Type = ComponentFactory.Krypton.Toolkit.PaletteButtonSpecStyle.Close;
-            this.buttonSpecAny5.UniqueName = "4687129580114F1960B04C89E02869BE";
-            this.buttonSpecAny5.Click += new System.EventHandler(this.buttonSpecAny5_Click);
+            this.buttonSpecAny10.Image = global::Odin.Global_Resourses.bindingNavigatorDeleteItem_Image;
+            this.buttonSpecAny10.Type = ComponentFactory.Krypton.Toolkit.PaletteButtonSpecStyle.Close;
+            this.buttonSpecAny10.UniqueName = "4687129580114F1960B04C89E02869BE";
             // 
             // frm_AddBOM
             // 
@@ -416,7 +459,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.CancelButton = this.btn_Cancel;
-            this.ClientSize = new System.Drawing.Size(435, 430);
+            this.ClientSize = new System.Drawing.Size(435, 513);
             this.Controls.Add(this.txt_Num);
             this.Controls.Add(this.txt_Unit);
             this.Controls.Add(this.txt_Qty);
@@ -470,5 +513,10 @@
         private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny5;
         private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny6;
         private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny7;
+        private ComponentFactory.Krypton.Toolkit.KryptonLabel kryptonLabel12;
+        private ComponentFactory.Krypton.Toolkit.KryptonTextBox txt_Positions;
+        private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny8;
+        private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny9;
+        private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny10;
     }
 }
