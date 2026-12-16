@@ -463,7 +463,7 @@ namespace Odin.Register
                                         new SqlParameter("@SpoilConst", SqlDbType.Float) {Value = SpoilConst},
                                         new SqlParameter("@SpoilNorm", SqlDbType.Float) {Value = SpoilNorm},
                                         new SqlParameter("@StageID", SqlDbType.Int) {Value = StageID},
-                                        new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = PositionsTOP},
+                                        new SqlParameter("@PositionsTOP", SqlDbType.NVarChar) {Value = PositionsTOP},
                                         new SqlParameter("@PositionsBOT", SqlDbType.NVarChar) {Value = PositionsBOT},
                                         new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = Positions},
                                         new SqlParameter("@Revision", SqlDbType.Int) {Value = Revision},
@@ -491,7 +491,7 @@ namespace Odin.Register
                                         new SqlParameter("@SpoilConst", SqlDbType.Float) {Value = SpoilConst},
                                         new SqlParameter("@SpoilNorm", SqlDbType.Float) {Value = SpoilNorm},
                                         new SqlParameter("@StageID", SqlDbType.Int) {Value = StageID},
-                                        new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = PositionsTOP},
+                                        new SqlParameter("@PositionsTOP", SqlDbType.NVarChar) {Value = PositionsTOP},
                                         new SqlParameter("@PositionsBOT", SqlDbType.NVarChar) {Value = PositionsBOT},
                                         new SqlParameter("@Positions", SqlDbType.NVarChar) {Value = Positions},
                                         new SqlParameter("@Revision", SqlDbType.Int) {Value = Revision}
