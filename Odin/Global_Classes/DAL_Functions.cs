@@ -264,7 +264,7 @@ namespace Odin.Global_Classes
                 SqlConnection sqlConn = new SqlConnection(sConnStr);
                 string strSQL = "select distinct id, name, surname, isnull(email, '') as usermail, isnull(lang, '') as userlang, " + 
                                     " isnull(phone, '') as phone, isnull(fax, '') as fax, isnull(deptid, 0) as DeptId, isnull(initials, '') as initials, " +
-                                    " isnull(nullif(convert(nvarchar, DECRYPTBYPASSPHRASE(userlogin, mailpwd, 1, CONVERT(varbinary, id))), ''), 'a') as usermailpwd " + 
+                                    " isnull(nullif(convert(nvarchar, DECRYPTBYPASSPHRASE(name + surname + userlogin, mailpwd, 1, CONVERT(varbinary, id))), ''), 'a') as usermailpwd " + 
                                     " from bas_users where userlogin = @userlogin";
                 SqlCommand sqlComm = new SqlCommand(strSQL, sqlConn);
                 sqlComm.Parameters.AddWithValue("@userlogin", _UserLogin);

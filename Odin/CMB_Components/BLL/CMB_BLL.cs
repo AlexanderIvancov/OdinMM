@@ -1278,7 +1278,7 @@ namespace Odin.CMB_Components.BLL
         public void EncryptMailPassword(int UserId, string PWD)
         {
             SqlConnection sqlConn = new SqlConnection(sConnStr);
-            string strSQL = "update BAS_Users set mailpwd = EncryptByPassPhrase(userlogin, @pwd, 1, CONVERT(varbinary, id)) where id = @userid";
+            string strSQL = "update BAS_Users set mailpwd = EncryptByPassPhrase(name + surname + userlogin, @pwd, 1, CONVERT(varbinary, id)) where id = @userid";
             SqlCommand sqlComm = new SqlCommand(strSQL, sqlConn);
 
             sqlComm.Parameters.AddWithValue("@userid", UserId);
