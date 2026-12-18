@@ -689,6 +689,8 @@ namespace Odin.Warehouse.Movements
                 {
                     foreach (DataGridViewRow row in this.gv_List.Rows)
                     {
+                        double qtyToMove;
+                        if (!double.TryParse(Convert.ToString(row.Cells["cn_qtytomove"].Value), out qtyToMove) || qtyToMove <= 0) continue;
                         int currentPlaceId = 0;
                         if (row.Cells["cn_placeid"].Value != null && row.Cells["cn_placeid"].Value != DBNull.Value)
                             int.TryParse(row.Cells["cn_placeid"].Value.ToString(), out currentPlaceId);
