@@ -34,6 +34,7 @@
             this.chk_PrintLabels = new ComponentFactory.Krypton.Toolkit.KryptonCheckBox();
             this.btn_OK = new ComponentFactory.Krypton.Toolkit.KryptonButton();
             this.kryptonPanel1 = new ComponentFactory.Krypton.Toolkit.KryptonPanel();
+            this.btn_Wizard = new ComponentFactory.Krypton.Toolkit.KryptonButton();
             this.btn_Refresh = new ComponentFactory.Krypton.Toolkit.KryptonButton();
             this.kryptonLabel3 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.cmb_Articles1 = new Odin.CMB_Components.Articles.cmb_Articles();
@@ -42,21 +43,6 @@
             this.kryptonPanel3 = new ComponentFactory.Krypton.Toolkit.KryptonPanel();
             this.HeadArt = new ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup();
             this.gv_List = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
-            this.cn_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_headid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_artid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_article = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_isuparticle = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_qty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_qtyold = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_unit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_unitprice = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_incomedoc = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_regdate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_supplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_incomecontrol = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_resale = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_msl = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.mnu_Lines = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.mni_FilterFor = new System.Windows.Forms.ToolStripTextBox();
             this.mni_Search = new System.Windows.Forms.ToolStripMenuItem();
@@ -124,18 +110,6 @@
             this.kryptonLabel2 = new ComponentFactory.Krypton.Toolkit.KryptonLabel();
             this.kryptonHeaderGroup2 = new ComponentFactory.Krypton.Toolkit.KryptonHeaderGroup();
             this.gv_Placing = new ComponentFactory.Krypton.Toolkit.KryptonDataGridView();
-            this.cn_inid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_iartid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_iarticle = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_ilabel = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_iqty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_iunit = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_iplaceid = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_iplace = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_comments = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_idatacode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_expdate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.cn_manufbatch = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bindingNavigator1 = new System.Windows.Forms.BindingNavigator(this.components);
             this.toolStripLabel1 = new System.Windows.Forms.ToolStripLabel();
             this.toolStripButton1 = new System.Windows.Forms.ToolStripButton();
@@ -185,7 +159,35 @@
             this.dataGridViewTextBoxColumn40 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.bs_List = new Odin.Global_Classes.SyncBindingSource();
             this.bs_StockDets = new Odin.Global_Classes.SyncBindingSource();
-            this.btn_Wizard = new ComponentFactory.Krypton.Toolkit.KryptonButton();
+            this.cn_id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_headid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_artid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_article = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_isuparticle = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_qty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_qtyold = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_unit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_unitprice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_incomedoc = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_regdate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_supplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_incomecontrol = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_resale = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_msl = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_typeid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_inid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_iartid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_iarticle = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_ilabel = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_iqty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_iunit = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_iplaceid = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_iplace = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_comments = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_idatacode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_expdate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_manufbatch = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.cn_itypeid = new System.Windows.Forms.DataGridViewTextBoxColumn();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel2)).BeginInit();
             this.kryptonPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.kryptonPanel1)).BeginInit();
@@ -270,6 +272,19 @@
             this.kryptonPanel1.PanelBackStyle = ComponentFactory.Krypton.Toolkit.PaletteBackStyle.HeaderPrimary;
             this.kryptonPanel1.Size = new System.Drawing.Size(1125, 50);
             this.kryptonPanel1.TabIndex = 31;
+            // 
+            // btn_Wizard
+            // 
+            this.btn_Wizard.ButtonStyle = ComponentFactory.Krypton.Toolkit.ButtonStyle.LowProfile;
+            this.btn_Wizard.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btn_Wizard.Location = new System.Drawing.Point(739, 3);
+            this.btn_Wizard.Name = "btn_Wizard";
+            this.btn_Wizard.PaletteMode = ComponentFactory.Krypton.Toolkit.PaletteMode.Office2010Silver;
+            this.btn_Wizard.Size = new System.Drawing.Size(47, 43);
+            this.btn_Wizard.TabIndex = 27;
+            this.btn_Wizard.Values.Image = global::Odin.Global_Resourses.wand;
+            this.btn_Wizard.Values.Text = "";
+            this.btn_Wizard.Click += new System.EventHandler(this.btn_Wizard_Click);
             // 
             // btn_Refresh
             // 
@@ -402,7 +417,8 @@
             this.cn_supplier,
             this.cn_incomecontrol,
             this.cn_resale,
-            this.cn_msl});
+            this.cn_msl,
+            this.cn_typeid});
             this.gv_List.ContextMenuStrip = this.mnu_Lines;
             this.gv_List.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gv_List.Location = new System.Drawing.Point(0, 0);
@@ -413,135 +429,6 @@
             this.gv_List.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.gv_List_CellDoubleClick);
             this.gv_List.ColumnHeaderMouseClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.gv_List_ColumnHeaderMouseClick);
             this.gv_List.SelectionChanged += new System.EventHandler(this.gv_List_SelectionChanged);
-            // 
-            // cn_id
-            // 
-            this.cn_id.DataPropertyName = "id";
-            this.cn_id.FillWeight = 5F;
-            this.cn_id.HeaderText = "id";
-            this.cn_id.Name = "cn_id";
-            this.cn_id.ReadOnly = true;
-            this.cn_id.Visible = false;
-            this.cn_id.Width = 5;
-            // 
-            // cn_headid
-            // 
-            this.cn_headid.DataPropertyName = "headid";
-            this.cn_headid.HeaderText = "headid";
-            this.cn_headid.Name = "cn_headid";
-            this.cn_headid.ReadOnly = true;
-            this.cn_headid.Visible = false;
-            // 
-            // cn_artid
-            // 
-            this.cn_artid.DataPropertyName = "artid";
-            this.cn_artid.FillWeight = 80F;
-            this.cn_artid.HeaderText = "Art. id";
-            this.cn_artid.Name = "cn_artid";
-            this.cn_artid.ReadOnly = true;
-            this.cn_artid.Width = 80;
-            // 
-            // cn_article
-            // 
-            this.cn_article.DataPropertyName = "article";
-            this.cn_article.FillWeight = 130F;
-            this.cn_article.HeaderText = "Article";
-            this.cn_article.Name = "cn_article";
-            this.cn_article.ReadOnly = true;
-            this.cn_article.Width = 130;
-            // 
-            // cn_isuparticle
-            // 
-            this.cn_isuparticle.DataPropertyName = "suparticle";
-            this.cn_isuparticle.FillWeight = 130F;
-            this.cn_isuparticle.HeaderText = "Sup. article";
-            this.cn_isuparticle.Name = "cn_isuparticle";
-            this.cn_isuparticle.ReadOnly = true;
-            this.cn_isuparticle.Width = 130;
-            // 
-            // cn_qty
-            // 
-            this.cn_qty.DataPropertyName = "qty";
-            this.cn_qty.FillWeight = 80F;
-            this.cn_qty.HeaderText = "Qty";
-            this.cn_qty.Name = "cn_qty";
-            this.cn_qty.ReadOnly = true;
-            this.cn_qty.Width = 80;
-            // 
-            // cn_qtyold
-            // 
-            this.cn_qtyold.DataPropertyName = "qtyold";
-            this.cn_qtyold.HeaderText = "qtyold";
-            this.cn_qtyold.Name = "cn_qtyold";
-            this.cn_qtyold.Visible = false;
-            // 
-            // cn_unit
-            // 
-            this.cn_unit.DataPropertyName = "unit";
-            this.cn_unit.FillWeight = 40F;
-            this.cn_unit.HeaderText = "Unit";
-            this.cn_unit.Name = "cn_unit";
-            this.cn_unit.ReadOnly = true;
-            this.cn_unit.Width = 40;
-            // 
-            // cn_unitprice
-            // 
-            this.cn_unitprice.DataPropertyName = "unitprice";
-            this.cn_unitprice.FillWeight = 80F;
-            this.cn_unitprice.HeaderText = "Unit price";
-            this.cn_unitprice.Name = "cn_unitprice";
-            this.cn_unitprice.ReadOnly = true;
-            this.cn_unitprice.Width = 80;
-            // 
-            // cn_incomedoc
-            // 
-            this.cn_incomedoc.DataPropertyName = "incomedoc";
-            this.cn_incomedoc.FillWeight = 110F;
-            this.cn_incomedoc.HeaderText = "Income doc.";
-            this.cn_incomedoc.Name = "cn_incomedoc";
-            this.cn_incomedoc.ReadOnly = true;
-            this.cn_incomedoc.Width = 110;
-            // 
-            // cn_regdate
-            // 
-            this.cn_regdate.DataPropertyName = "regdate";
-            this.cn_regdate.HeaderText = "Reg. date";
-            this.cn_regdate.Name = "cn_regdate";
-            this.cn_regdate.ReadOnly = true;
-            // 
-            // cn_supplier
-            // 
-            this.cn_supplier.DataPropertyName = "supplier";
-            this.cn_supplier.FillWeight = 130F;
-            this.cn_supplier.HeaderText = "Supplier";
-            this.cn_supplier.Name = "cn_supplier";
-            this.cn_supplier.ReadOnly = true;
-            this.cn_supplier.Width = 130;
-            // 
-            // cn_incomecontrol
-            // 
-            this.cn_incomecontrol.DataPropertyName = "incomecontrol";
-            this.cn_incomecontrol.HeaderText = "incomecontrol";
-            this.cn_incomecontrol.Name = "cn_incomecontrol";
-            this.cn_incomecontrol.ReadOnly = true;
-            this.cn_incomecontrol.Visible = false;
-            // 
-            // cn_resale
-            // 
-            this.cn_resale.DataPropertyName = "resale";
-            this.cn_resale.HeaderText = "resale";
-            this.cn_resale.Name = "cn_resale";
-            this.cn_resale.ReadOnly = true;
-            this.cn_resale.Visible = false;
-            // 
-            // cn_msl
-            // 
-            this.cn_msl.DataPropertyName = "msl";
-            this.cn_msl.FillWeight = 30F;
-            this.cn_msl.HeaderText = "MSL";
-            this.cn_msl.Name = "cn_msl";
-            this.cn_msl.ReadOnly = true;
-            this.cn_msl.Width = 30;
             // 
             // mnu_Lines
             // 
@@ -1198,99 +1085,14 @@
             this.cn_comments,
             this.cn_idatacode,
             this.cn_expdate,
-            this.cn_manufbatch});
+            this.cn_manufbatch,
+            this.cn_itypeid});
             this.gv_Placing.Dock = System.Windows.Forms.DockStyle.Fill;
             this.gv_Placing.Location = new System.Drawing.Point(0, 0);
             this.gv_Placing.Name = "gv_Placing";
             this.gv_Placing.RowHeadersWidth = 25;
             this.gv_Placing.Size = new System.Drawing.Size(1123, 136);
             this.gv_Placing.TabIndex = 5;
-            // 
-            // cn_inid
-            // 
-            this.cn_inid.FillWeight = 5F;
-            this.cn_inid.HeaderText = "id";
-            this.cn_inid.Name = "cn_inid";
-            this.cn_inid.ReadOnly = true;
-            this.cn_inid.Visible = false;
-            this.cn_inid.Width = 5;
-            // 
-            // cn_iartid
-            // 
-            this.cn_iartid.FillWeight = 80F;
-            this.cn_iartid.HeaderText = "Art. id";
-            this.cn_iartid.Name = "cn_iartid";
-            this.cn_iartid.ReadOnly = true;
-            this.cn_iartid.Width = 80;
-            // 
-            // cn_iarticle
-            // 
-            this.cn_iarticle.FillWeight = 130F;
-            this.cn_iarticle.HeaderText = "Article";
-            this.cn_iarticle.Name = "cn_iarticle";
-            this.cn_iarticle.ReadOnly = true;
-            this.cn_iarticle.Width = 130;
-            // 
-            // cn_ilabel
-            // 
-            this.cn_ilabel.FillWeight = 80F;
-            this.cn_ilabel.HeaderText = "Label";
-            this.cn_ilabel.Name = "cn_ilabel";
-            this.cn_ilabel.ReadOnly = true;
-            this.cn_ilabel.Width = 80;
-            // 
-            // cn_iqty
-            // 
-            this.cn_iqty.FillWeight = 80F;
-            this.cn_iqty.HeaderText = "Qty";
-            this.cn_iqty.Name = "cn_iqty";
-            this.cn_iqty.ReadOnly = true;
-            this.cn_iqty.Width = 80;
-            // 
-            // cn_iunit
-            // 
-            this.cn_iunit.FillWeight = 40F;
-            this.cn_iunit.HeaderText = "Unit";
-            this.cn_iunit.Name = "cn_iunit";
-            this.cn_iunit.ReadOnly = true;
-            this.cn_iunit.Width = 40;
-            // 
-            // cn_iplaceid
-            // 
-            this.cn_iplaceid.HeaderText = "placeid";
-            this.cn_iplaceid.Name = "cn_iplaceid";
-            this.cn_iplaceid.Visible = false;
-            // 
-            // cn_iplace
-            // 
-            this.cn_iplace.FillWeight = 150F;
-            this.cn_iplace.HeaderText = "Place";
-            this.cn_iplace.Name = "cn_iplace";
-            this.cn_iplace.ReadOnly = true;
-            this.cn_iplace.Width = 150;
-            // 
-            // cn_comments
-            // 
-            this.cn_comments.DataPropertyName = "comments";
-            this.cn_comments.FillWeight = 170F;
-            this.cn_comments.HeaderText = "Comments";
-            this.cn_comments.Name = "cn_comments";
-            this.cn_comments.Width = 170;
-            // 
-            // cn_idatacode
-            // 
-            this.cn_idatacode.HeaderText = "DataCode";
-            this.cn_idatacode.Name = "cn_idatacode";
-            // 
-            // cn_expdate
-            // 
-            this.cn_expdate.HeaderText = "Exp. date";
-            this.cn_expdate.Name = "cn_expdate";
-            // 
-            // cn_manufbatch
-            // 
-            this.cn_manufbatch.HeaderText = "Manuf. batch";
-            this.cn_manufbatch.Name = "cn_manufbatch";
             // 
             // bindingNavigator1
             // 
@@ -1707,18 +1509,234 @@
             this.dataGridViewTextBoxColumn40.HeaderText = "Exp. date";
             this.dataGridViewTextBoxColumn40.Name = "dataGridViewTextBoxColumn40";
             // 
-            // btn_Wizard
+            // cn_id
             // 
-            this.btn_Wizard.ButtonStyle = ComponentFactory.Krypton.Toolkit.ButtonStyle.LowProfile;
-            this.btn_Wizard.DialogResult = System.Windows.Forms.DialogResult.OK;
-            this.btn_Wizard.Location = new System.Drawing.Point(739, 3);
-            this.btn_Wizard.Name = "btn_Wizard";
-            this.btn_Wizard.PaletteMode = ComponentFactory.Krypton.Toolkit.PaletteMode.Office2010Silver;
-            this.btn_Wizard.Size = new System.Drawing.Size(47, 43);
-            this.btn_Wizard.TabIndex = 27;
-            this.btn_Wizard.Values.Image = global::Odin.Global_Resourses.wand;
-            this.btn_Wizard.Values.Text = "";
-            this.btn_Wizard.Click += new System.EventHandler(this.btn_Wizard_Click);
+            this.cn_id.DataPropertyName = "id";
+            this.cn_id.FillWeight = 5F;
+            this.cn_id.HeaderText = "id";
+            this.cn_id.Name = "cn_id";
+            this.cn_id.ReadOnly = true;
+            this.cn_id.Visible = false;
+            this.cn_id.Width = 5;
+            // 
+            // cn_headid
+            // 
+            this.cn_headid.DataPropertyName = "headid";
+            this.cn_headid.HeaderText = "headid";
+            this.cn_headid.Name = "cn_headid";
+            this.cn_headid.ReadOnly = true;
+            this.cn_headid.Visible = false;
+            // 
+            // cn_artid
+            // 
+            this.cn_artid.DataPropertyName = "artid";
+            this.cn_artid.FillWeight = 80F;
+            this.cn_artid.HeaderText = "Art. id";
+            this.cn_artid.Name = "cn_artid";
+            this.cn_artid.ReadOnly = true;
+            this.cn_artid.Width = 80;
+            // 
+            // cn_article
+            // 
+            this.cn_article.DataPropertyName = "article";
+            this.cn_article.FillWeight = 130F;
+            this.cn_article.HeaderText = "Article";
+            this.cn_article.Name = "cn_article";
+            this.cn_article.ReadOnly = true;
+            this.cn_article.Width = 130;
+            // 
+            // cn_isuparticle
+            // 
+            this.cn_isuparticle.DataPropertyName = "suparticle";
+            this.cn_isuparticle.FillWeight = 130F;
+            this.cn_isuparticle.HeaderText = "Sup. article";
+            this.cn_isuparticle.Name = "cn_isuparticle";
+            this.cn_isuparticle.ReadOnly = true;
+            this.cn_isuparticle.Width = 130;
+            // 
+            // cn_qty
+            // 
+            this.cn_qty.DataPropertyName = "qty";
+            this.cn_qty.FillWeight = 80F;
+            this.cn_qty.HeaderText = "Qty";
+            this.cn_qty.Name = "cn_qty";
+            this.cn_qty.ReadOnly = true;
+            this.cn_qty.Width = 80;
+            // 
+            // cn_qtyold
+            // 
+            this.cn_qtyold.DataPropertyName = "qtyold";
+            this.cn_qtyold.HeaderText = "qtyold";
+            this.cn_qtyold.Name = "cn_qtyold";
+            this.cn_qtyold.Visible = false;
+            // 
+            // cn_unit
+            // 
+            this.cn_unit.DataPropertyName = "unit";
+            this.cn_unit.FillWeight = 40F;
+            this.cn_unit.HeaderText = "Unit";
+            this.cn_unit.Name = "cn_unit";
+            this.cn_unit.ReadOnly = true;
+            this.cn_unit.Width = 40;
+            // 
+            // cn_unitprice
+            // 
+            this.cn_unitprice.DataPropertyName = "unitprice";
+            this.cn_unitprice.FillWeight = 80F;
+            this.cn_unitprice.HeaderText = "Unit price";
+            this.cn_unitprice.Name = "cn_unitprice";
+            this.cn_unitprice.ReadOnly = true;
+            this.cn_unitprice.Width = 80;
+            // 
+            // cn_incomedoc
+            // 
+            this.cn_incomedoc.DataPropertyName = "incomedoc";
+            this.cn_incomedoc.FillWeight = 110F;
+            this.cn_incomedoc.HeaderText = "Income doc.";
+            this.cn_incomedoc.Name = "cn_incomedoc";
+            this.cn_incomedoc.ReadOnly = true;
+            this.cn_incomedoc.Width = 110;
+            // 
+            // cn_regdate
+            // 
+            this.cn_regdate.DataPropertyName = "regdate";
+            this.cn_regdate.HeaderText = "Reg. date";
+            this.cn_regdate.Name = "cn_regdate";
+            this.cn_regdate.ReadOnly = true;
+            // 
+            // cn_supplier
+            // 
+            this.cn_supplier.DataPropertyName = "supplier";
+            this.cn_supplier.FillWeight = 130F;
+            this.cn_supplier.HeaderText = "Supplier";
+            this.cn_supplier.Name = "cn_supplier";
+            this.cn_supplier.ReadOnly = true;
+            this.cn_supplier.Width = 130;
+            // 
+            // cn_incomecontrol
+            // 
+            this.cn_incomecontrol.DataPropertyName = "incomecontrol";
+            this.cn_incomecontrol.HeaderText = "incomecontrol";
+            this.cn_incomecontrol.Name = "cn_incomecontrol";
+            this.cn_incomecontrol.ReadOnly = true;
+            this.cn_incomecontrol.Visible = false;
+            // 
+            // cn_resale
+            // 
+            this.cn_resale.DataPropertyName = "resale";
+            this.cn_resale.HeaderText = "resale";
+            this.cn_resale.Name = "cn_resale";
+            this.cn_resale.ReadOnly = true;
+            this.cn_resale.Visible = false;
+            // 
+            // cn_msl
+            // 
+            this.cn_msl.DataPropertyName = "msl";
+            this.cn_msl.FillWeight = 30F;
+            this.cn_msl.HeaderText = "MSL";
+            this.cn_msl.Name = "cn_msl";
+            this.cn_msl.ReadOnly = true;
+            this.cn_msl.Width = 30;
+            // 
+            // cn_typeid
+            // 
+            this.cn_typeid.DataPropertyName = "typeid";
+            this.cn_typeid.HeaderText = "typeid";
+            this.cn_typeid.Name = "cn_typeid";
+            this.cn_typeid.Visible = false;
+            // 
+            // cn_inid
+            // 
+            this.cn_inid.FillWeight = 5F;
+            this.cn_inid.HeaderText = "id";
+            this.cn_inid.Name = "cn_inid";
+            this.cn_inid.ReadOnly = true;
+            this.cn_inid.Visible = false;
+            this.cn_inid.Width = 5;
+            // 
+            // cn_iartid
+            // 
+            this.cn_iartid.FillWeight = 80F;
+            this.cn_iartid.HeaderText = "Art. id";
+            this.cn_iartid.Name = "cn_iartid";
+            this.cn_iartid.ReadOnly = true;
+            this.cn_iartid.Width = 80;
+            // 
+            // cn_iarticle
+            // 
+            this.cn_iarticle.FillWeight = 130F;
+            this.cn_iarticle.HeaderText = "Article";
+            this.cn_iarticle.Name = "cn_iarticle";
+            this.cn_iarticle.ReadOnly = true;
+            this.cn_iarticle.Width = 130;
+            // 
+            // cn_ilabel
+            // 
+            this.cn_ilabel.FillWeight = 80F;
+            this.cn_ilabel.HeaderText = "Label";
+            this.cn_ilabel.Name = "cn_ilabel";
+            this.cn_ilabel.ReadOnly = true;
+            this.cn_ilabel.Width = 80;
+            // 
+            // cn_iqty
+            // 
+            this.cn_iqty.FillWeight = 80F;
+            this.cn_iqty.HeaderText = "Qty";
+            this.cn_iqty.Name = "cn_iqty";
+            this.cn_iqty.ReadOnly = true;
+            this.cn_iqty.Width = 80;
+            // 
+            // cn_iunit
+            // 
+            this.cn_iunit.FillWeight = 40F;
+            this.cn_iunit.HeaderText = "Unit";
+            this.cn_iunit.Name = "cn_iunit";
+            this.cn_iunit.ReadOnly = true;
+            this.cn_iunit.Width = 40;
+            // 
+            // cn_iplaceid
+            // 
+            this.cn_iplaceid.HeaderText = "placeid";
+            this.cn_iplaceid.Name = "cn_iplaceid";
+            this.cn_iplaceid.Visible = false;
+            // 
+            // cn_iplace
+            // 
+            this.cn_iplace.FillWeight = 150F;
+            this.cn_iplace.HeaderText = "Place";
+            this.cn_iplace.Name = "cn_iplace";
+            this.cn_iplace.ReadOnly = true;
+            this.cn_iplace.Width = 150;
+            // 
+            // cn_comments
+            // 
+            this.cn_comments.DataPropertyName = "comments";
+            this.cn_comments.FillWeight = 170F;
+            this.cn_comments.HeaderText = "Comments";
+            this.cn_comments.Name = "cn_comments";
+            this.cn_comments.Width = 170;
+            // 
+            // cn_idatacode
+            // 
+            this.cn_idatacode.HeaderText = "DataCode";
+            this.cn_idatacode.Name = "cn_idatacode";
+            // 
+            // cn_expdate
+            // 
+            this.cn_expdate.HeaderText = "Exp. date";
+            this.cn_expdate.Name = "cn_expdate";
+            // 
+            // cn_manufbatch
+            // 
+            this.cn_manufbatch.HeaderText = "Manuf. batch";
+            this.cn_manufbatch.Name = "cn_manufbatch";
+            // 
+            // cn_itypeid
+            // 
+            this.cn_itypeid.DataPropertyName = "typeid";
+            this.cn_itypeid.HeaderText = "typeid";
+            this.cn_itypeid.Name = "cn_itypeid";
+            this.cn_itypeid.Visible = false;
             // 
             // frm_AddStockPlacement
             // 
@@ -1907,6 +1925,11 @@
         private ComponentFactory.Krypton.Toolkit.KryptonLabel kryptonLabel6;
         private Global_Classes.SyncBindingSource bs_List;
         private Global_Classes.SyncBindingSource bs_StockDets;
+        private ComponentFactory.Krypton.Toolkit.KryptonCheckBox chk_NoDate;
+        private ComponentFactory.Krypton.Toolkit.KryptonTextBox txt_ManufBatch;
+        private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny1;
+        private ComponentFactory.Krypton.Toolkit.KryptonLabel kryptonLabel7;
+        private ComponentFactory.Krypton.Toolkit.KryptonButton btn_Wizard;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_id;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_headid;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_artid;
@@ -1922,10 +1945,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_incomecontrol;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_resale;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_msl;
-        private ComponentFactory.Krypton.Toolkit.KryptonCheckBox chk_NoDate;
-        private ComponentFactory.Krypton.Toolkit.KryptonTextBox txt_ManufBatch;
-        private ComponentFactory.Krypton.Toolkit.ButtonSpecAny buttonSpecAny1;
-        private ComponentFactory.Krypton.Toolkit.KryptonLabel kryptonLabel7;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_typeid;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_inid;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_iartid;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_iarticle;
@@ -1938,6 +1958,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_idatacode;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_expdate;
         private System.Windows.Forms.DataGridViewTextBoxColumn cn_manufbatch;
-        private ComponentFactory.Krypton.Toolkit.KryptonButton btn_Wizard;
+        private System.Windows.Forms.DataGridViewTextBoxColumn cn_itypeid;
     }
 }

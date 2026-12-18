@@ -657,6 +657,9 @@ namespace Odin.Warehouse.StockIn
         {
             if (CheckAddIn() == true)
             {
+                int TypeId = 0;
+                TypeId = Convert.ToInt32(gv_List.CurrentRow.Cells["cn_typeid"].Value);
+
                 if (chk_Multiplication.CheckState == CheckState.Checked)
                 {
                     double _tempqty = Convert.ToDouble(gv_List.CurrentRow.Cells["cn_qty"].Value);
@@ -686,7 +689,8 @@ namespace Odin.Warehouse.StockIn
                                       Comments,
                                       DataCode,
                                       ExpDate,
-                                      ManufBatch);
+                                      ManufBatch,
+                                      TypeId);
                     }
 
                 }
@@ -703,7 +707,8 @@ namespace Odin.Warehouse.StockIn
                                         Comments,
                                         DataCode,
                                         ExpDate,
-                                        ManufBatch);
+                                        ManufBatch,
+                                        TypeId);
 
                 }
                 RecalcLeftQty(IdIn);
@@ -711,10 +716,7 @@ namespace Odin.Warehouse.StockIn
 
                 SetCellsColor();
             }
-            else
-            {
-                MessageBox.Show("Some cells are empty or quarantine check-in is false or manufacturing batch is emmpty!");
-            }
+            else MessageBox.Show("Some cells are empty or quarantine check-in is false or manufacturing batch is emmpty!");
         }
 
         private void btn_Delete_Click(object sender, EventArgs e)
@@ -775,10 +777,39 @@ namespace Odin.Warehouse.StockIn
                 System.Diagnostics.Debug.WriteLine("NotifyMSLArticle failed: " + ex.Message);
             }
         }
+        private static readonly HashSet<int> PlacementNotificationTypeIds = new HashSet<int>    {  67, 89, 90, 92  };
+        private void NotifyPlacementType(int typeId, int artId, string article, string place, double qty, string unit)
+        {
+            if (!PlacementNotificationTypeIds.Contains(typeId)) return;
+
+            try
+            {
+                string emailAddresses = DAL.EmailAddressesByType(29);
+                if (string.IsNullOrWhiteSpace(emailAddresses)) return;
+
+                string subject = "Stock placement: " + article;
+                string body =
+                    "\r\nArticle: " + article +
+                    "\r\nArtId: " + artId +
+                    "\r\nType: Equipment and subtypes" +
+                    "\r\nPlaced to: " + place +
+                    "\r\nQty: " + qty + " " + unit +
+                    "\r\nSaved by: " + Environment.UserName +
+                    "\r\nDate: " + DateTime.Now.ToString("dd.MM.yyyy HH:mm");
+
+                MyHelper.SendMessage(emailAddresses, subject, body);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine("NotifyPlacementType failed: " + ex.Message);
+            }
+        }
+
         private void btn_OK_Click(object sender, EventArgs e)
         {
             int _res = 0;
             var mslNotified = new HashSet<int>();
+            var placementNotifiedArticles = new HashSet<int>();
             if (chk_PrintLabels.CheckState == CheckState.Checked)
             {
                 frm_Print frm = new frm_Print();
@@ -811,9 +842,17 @@ namespace Odin.Warehouse.StockIn
                             if (_res != 0)
                             {
                                 int _artidRow = Convert.ToInt32(row.Cells["cn_iartid"].Value);
-                                if (mslNotified.Add(_artidRow)) NotifyMSLArticle(_artidRow, Convert.ToString(row.Cells["cn_iarticle"].Value));
-                            }
+                                string articleRow = Convert.ToString(row.Cells["cn_iarticle"].Value);
 
+                                if (mslNotified.Add(_artidRow)) NotifyMSLArticle(_artidRow, articleRow);
+
+                                int notifyTypeId = Convert.ToInt32(row.Cells["cn_itypeid"].Value);
+
+                                if (PlacementNotificationTypeIds.Contains(notifyTypeId) && placementNotifiedArticles.Add(_artidRow))
+                                    NotifyPlacementType(notifyTypeId, _artidRow, articleRow, Convert.ToString(row.Cells["cn_iplace"].Value),
+                                        Convert.ToDouble(row.Cells["cn_iqty"].Value), Convert.ToString(row.Cells["cn_iunit"].Value));
+                            }
+                        
                             var sqlparamsfields = new List<SqlParameter>()
                             {
                                 new SqlParameter("@id",SqlDbType.Int) {Value = _res},
@@ -863,9 +902,16 @@ namespace Odin.Warehouse.StockIn
                         if (_res != 0)
                         {
                             int _artidRow = Convert.ToInt32(row.Cells["cn_iartid"].Value);
-                            if (mslNotified.Add(_artidRow)) NotifyMSLArticle(_artidRow, Convert.ToString(row.Cells["cn_iarticle"].Value));
-                        }
+                            string articleRow = Convert.ToString(row.Cells["cn_iarticle"].Value);
 
+                            if (mslNotified.Add(_artidRow)) NotifyMSLArticle(_artidRow, articleRow);
+
+                            int notifyTypeId = Convert.ToInt32(row.Cells["cn_itypeid"].Value);
+
+                            if (PlacementNotificationTypeIds.Contains(notifyTypeId) && placementNotifiedArticles.Add(_artidRow))
+                                NotifyPlacementType(notifyTypeId, _artidRow, articleRow, Convert.ToString(row.Cells["cn_iplace"].Value),
+                                    Convert.ToDouble(row.Cells["cn_iqty"].Value), Convert.ToString(row.Cells["cn_iunit"].Value));
+                        }
                     }
 
                     catch { }
